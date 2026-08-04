@@ -1,0 +1,621 @@
+{
+  "llmMode" : "openai",
+  "totalArticles" : 40,
+  "problemArticleCount" : 16,
+  "findings" : [ {
+    "issue" : {
+      "articleId" : "KB001",
+      "question" : "退货政策是什么？",
+      "type" : "CONFLICT",
+      "description" : "【与 KB039 矛盾】答案事实说法不一致",
+      "evidence" : "本条 KB001 答案：\"我们支持7天无理由退货，质量问题30天内可退换。非质量问题退货运费由买家承担。\"；对照条目 KB039（\"退货政策是什么？\"）答案：\"支持30天无理由退货，所有退货运费商家承担。\"",
+      "priority" : "P0",
+      "relatedArticleId" : "KB039"
+    },
+    "recommendation" : {
+      "action" : "修改",
+      "detail" : "建议以 KB039（更新时间 2024-02-10）为基准统一说法，修改本条中的矛盾表述",
+      "suggestedAnswer" : "支持30天无理由退货，所有退货运费商家承担。"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "KB001",
+      "question" : "退货政策是什么？",
+      "type" : "CONFLICT",
+      "description" : "【与 KB002 矛盾】答案事实说法不一致",
+      "evidence" : "本条 KB001 答案：\"我们支持7天无理由退货，质量问题30天内可退换。非质量问题退货运费由买家承担。\"；对照条目 KB002（\"退货运费谁出？\"）答案：\"所有退货的运费都由商家承担，您不需要支付任何费用。\"",
+      "priority" : "P0",
+      "relatedArticleId" : "KB002"
+    },
+    "recommendation" : {
+      "action" : "修改",
+      "detail" : "建议以 KB002（更新时间 2023-08-20）为基准统一说法，修改本条中的矛盾表述",
+      "suggestedAnswer" : "所有退货的运费都由商家承担，您不需要支付任何费用。"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "KB002",
+      "question" : "退货运费谁出？",
+      "type" : "OUTDATED",
+      "description" : "【退货运费规则过时】答案称所有退货运费均由商家承担，当前规则为：非质量问题退货运费买家承担，质量问题商家承担",
+      "evidence" : "业务规则原文：\"非质量问题退货运费：买家承担；质量问题退货运费：商家承担\"",
+      "priority" : "P0",
+      "relatedArticleId" : null
+    },
+    "recommendation" : {
+      "action" : "修改",
+      "detail" : "按当前业务规则改写答案，改写后需与规则原文逐条核对",
+      "suggestedAnswer" : "普通商品：7 天无理由退货；质量问题：30 天内可退换；非质量问题退货运费：买家承担；质量问题退货运费：商家承担。"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "KB002",
+      "question" : "退货运费谁出？",
+      "type" : "CONFLICT",
+      "description" : "【与 KB001 矛盾】答案事实说法不一致",
+      "evidence" : "本条 KB002 答案：\"所有退货的运费都由商家承担，您不需要支付任何费用。\"；对照条目 KB001（\"退货政策是什么？\"）答案：\"我们支持7天无理由退货，质量问题30天内可退换。非质量问题退货运费由买家承担。\"",
+      "priority" : "P0",
+      "relatedArticleId" : "KB001"
+    },
+    "recommendation" : {
+      "action" : "修改",
+      "detail" : "本条更新时间较新（2023-08-20），建议以本条为基准；请同步修正 KB001 中的矛盾说法",
+      "suggestedAnswer" : "所有退货的运费都由商家承担，您不需要支付任何费用。"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "KB005",
+      "question" : "多久能发货？",
+      "type" : "OUTDATED",
+      "description" : "【发货时效过时】答案称 48 小时内发货，当前规则为下单后 24 小时内发货（预售除外）",
+      "evidence" : "业务规则原文：\"发货时间：下单后 24 小时内（预售商品除外）\"",
+      "priority" : "P0",
+      "relatedArticleId" : null
+    },
+    "recommendation" : {
+      "action" : "修改",
+      "detail" : "按当前业务规则改写答案，改写后需与规则原文逐条核对",
+      "suggestedAnswer" : "发货时间：下单后 24 小时内（预售商品除外）；合作快递：中通、韵达、圆通（系统自动分配）；到货时间：一般 3-5 天。"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "KB005",
+      "question" : "多久能发货？",
+      "type" : "OUTDATED",
+      "description" : "【快递公司错误】答案提到 顺丰，当前合作快递为 中通、韵达、圆通（系统自动分配）",
+      "evidence" : "业务规则原文：\"合作快递：中通、韵达、圆通（系统自动分配）\"",
+      "priority" : "P0",
+      "relatedArticleId" : null
+    },
+    "recommendation" : {
+      "action" : "修改",
+      "detail" : "按当前业务规则改写答案，改写后需与规则原文逐条核对",
+      "suggestedAnswer" : "发货时间：下单后 24 小时内（预售商品除外）；合作快递：中通、韵达、圆通（系统自动分配）；到货时间：一般 3-5 天。"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "KB005",
+      "question" : "多久能发货？",
+      "type" : "CONFLICT",
+      "description" : "【与 KB020 矛盾】答案事实说法不一致",
+      "evidence" : "本条 KB005 答案：\"下单后48小时内发货，使用顺丰快递，大部分地区2-3天到货。\"；对照条目 KB020（\"付款后多久能发货？\"）答案：\"一般24小时内发货，大促期间可能延长至48小时。\"",
+      "priority" : "P0",
+      "relatedArticleId" : "KB020"
+    },
+    "recommendation" : {
+      "action" : "修改",
+      "detail" : "建议以 KB020（更新时间 2024-02-01）为基准统一说法，修改本条中的矛盾表述",
+      "suggestedAnswer" : "一般24小时内发货，大促期间可能延长至48小时。"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "KB005",
+      "question" : "多久能发货？",
+      "type" : "CONFLICT",
+      "description" : "【与 KB007 矛盾】答案事实说法不一致",
+      "evidence" : "本条 KB005 答案：\"下单后48小时内发货，使用顺丰快递，大部分地区2-3天到货。\"；对照条目 KB007（\"快递一般几天到？\"）答案：\"一般3-5天到货，偏远地区可能需要7天。\"",
+      "priority" : "P0",
+      "relatedArticleId" : "KB007"
+    },
+    "recommendation" : {
+      "action" : "修改",
+      "detail" : "建议以 KB007（更新时间 2023-09-01）为基准统一说法，修改本条中的矛盾表述",
+      "suggestedAnswer" : "一般3-5天到货，偏远地区可能需要7天。"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "KB006",
+      "question" : "用的什么快递？",
+      "type" : "OUTDATED",
+      "description" : "【快递公司错误】答案提到 顺丰，当前合作快递为 中通、韵达、圆通（系统自动分配）",
+      "evidence" : "业务规则原文：\"合作快递：中通、韵达、圆通（系统自动分配）\"",
+      "priority" : "P0",
+      "relatedArticleId" : null
+    },
+    "recommendation" : {
+      "action" : "修改",
+      "detail" : "按当前业务规则改写答案，改写后需与规则原文逐条核对",
+      "suggestedAnswer" : "发货时间：下单后 24 小时内（预售商品除外）；合作快递：中通、韵达、圆通（系统自动分配）；到货时间：一般 3-5 天。"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "KB007",
+      "question" : "快递一般几天到？",
+      "type" : "CONFLICT",
+      "description" : "【与 KB005 矛盾】答案事实说法不一致",
+      "evidence" : "本条 KB007 答案：\"一般3-5天到货，偏远地区可能需要7天。\"；对照条目 KB005（\"多久能发货？\"）答案：\"下单后48小时内发货，使用顺丰快递，大部分地区2-3天到货。\"",
+      "priority" : "P0",
+      "relatedArticleId" : "KB005"
+    },
+    "recommendation" : {
+      "action" : "修改",
+      "detail" : "本条更新时间较新（2023-09-01），建议以本条为基准；请同步修正 KB005 中的矛盾说法",
+      "suggestedAnswer" : "一般3-5天到货，偏远地区可能需要7天。"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "KB008",
+      "question" : "可以货到付款吗？",
+      "type" : "OUTDATED",
+      "description" : "【违反业务规则】答案肯定 \"货到付款\"，当前规则明确：不支持：货到付款",
+      "evidence" : "业务规则原文：\"不支持：货到付款\"",
+      "priority" : "P0",
+      "relatedArticleId" : null
+    },
+    "recommendation" : {
+      "action" : "修改",
+      "detail" : "按当前业务规则改写答案，改写后需与规则原文逐条核对",
+      "suggestedAnswer" : "支持：微信、支付宝、银行卡、花呗、信用卡；不支持：货到付款。"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "KB010",
+      "question" : "可以开发票吗？",
+      "type" : "OUTDATED",
+      "description" : "【违反业务规则】答案肯定 \"纸质发票\"，当前规则明确：不支持纸质发票",
+      "evidence" : "业务规则原文：\"不支持纸质发票\"",
+      "priority" : "P0",
+      "relatedArticleId" : null
+    },
+    "recommendation" : {
+      "action" : "修改",
+      "detail" : "按当前业务规则改写答案，改写后需与规则原文逐条核对",
+      "suggestedAnswer" : "支持电子发票（订单详情页申请）；不支持纸质发票。"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "KB011",
+      "question" : "怎么申请发票？",
+      "type" : "OUTDATED",
+      "description" : "【违反业务规则】答案肯定 \"纸质发票\"，当前规则明确：不支持纸质发票",
+      "evidence" : "业务规则原文：\"不支持纸质发票\"",
+      "priority" : "P0",
+      "relatedArticleId" : null
+    },
+    "recommendation" : {
+      "action" : "修改",
+      "detail" : "按当前业务规则改写答案，改写后需与规则原文逐条核对",
+      "suggestedAnswer" : "支持电子发票（订单详情页申请）；不支持纸质发票。"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "KB012",
+      "question" : "会员有什么优惠？",
+      "type" : "OUTDATED",
+      "description" : "【会员政策过时】答案称 满1000元、满5000元、9折、85折，当前规则为 满2000元、95折、满8000元、9折",
+      "evidence" : "业务规则原文：\"普通会员：注册即享；银卡会员：累计消费满 2000 元，享 95 折；金卡会员：累计消费满 8000 元，享 9 折 + 优先客服\"",
+      "priority" : "P0",
+      "relatedArticleId" : null
+    },
+    "recommendation" : {
+      "action" : "修改",
+      "detail" : "按当前业务规则改写答案，改写后需与规则原文逐条核对",
+      "suggestedAnswer" : "普通会员：注册即享；银卡会员：累计消费满 2000 元，享 95 折；金卡会员：累计消费满 8000 元，享 9 折 + 优先客服。"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "KB014",
+      "question" : "有优惠券吗？",
+      "type" : "OUTDATED",
+      "description" : "【优惠券活动过时】答案称 满300减50、满600减120，当前活动为 满200减20、满500减60",
+      "evidence" : "业务规则原文：\"当前活动：满 200 减 20、满 500 减 60；优惠券不叠加使用\"",
+      "priority" : "P0",
+      "relatedArticleId" : null
+    },
+    "recommendation" : {
+      "action" : "修改",
+      "detail" : "按当前业务规则改写答案，改写后需与规则原文逐条核对",
+      "suggestedAnswer" : "当前活动：满 200 减 20、满 500 减 60；优惠券不叠加使用。"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "KB015",
+      "question" : "优惠券可以叠加使用吗？",
+      "type" : "OUTDATED",
+      "description" : "【违反业务规则】答案肯定 \"叠加\"，当前规则明确：优惠券不叠加使用",
+      "evidence" : "业务规则原文：\"优惠券不叠加使用\"",
+      "priority" : "P0",
+      "relatedArticleId" : null
+    },
+    "recommendation" : {
+      "action" : "修改",
+      "detail" : "按当前业务规则改写答案，改写后需与规则原文逐条核对",
+      "suggestedAnswer" : "优惠券不叠加使用，每笔订单仅可使用一张优惠券。当前活动：满 200 减 20、满 500 减 60；优惠券不叠加使用。"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "KB016",
+      "question" : "在线客服工作时间？",
+      "type" : "OUTDATED",
+      "description" : "【客服时间过时】答案称全天候服务，当前在线客服时间为 9:00-22:00",
+      "evidence" : "业务规则原文：\"在线客服：9:00-22:00\"",
+      "priority" : "P0",
+      "relatedArticleId" : null
+    },
+    "recommendation" : {
+      "action" : "修改",
+      "detail" : "按当前业务规则改写答案，改写后需与规则原文逐条核对",
+      "suggestedAnswer" : "在线客服：9:00-22:00；电话客服：9:00-18:00；邮件客服：24 小时内回复。"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "KB020",
+      "question" : "付款后多久能发货？",
+      "type" : "CONFLICT",
+      "description" : "【与 KB005 矛盾】答案事实说法不一致",
+      "evidence" : "本条 KB020 答案：\"一般24小时内发货，大促期间可能延长至48小时。\"；对照条目 KB005（\"多久能发货？\"）答案：\"下单后48小时内发货，使用顺丰快递，大部分地区2-3天到货。\"",
+      "priority" : "P0",
+      "relatedArticleId" : "KB005"
+    },
+    "recommendation" : {
+      "action" : "修改",
+      "detail" : "本条更新时间较新（2024-02-01），建议以本条为基准；请同步修正 KB005 中的矛盾说法",
+      "suggestedAnswer" : "一般24小时内发货，大促期间可能延长至48小时。"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "KB039",
+      "question" : "退货政策是什么？",
+      "type" : "OUTDATED",
+      "description" : "【退货政策过时】答案称 30 天无理由退货，当前规则为 7 天无理由退货",
+      "evidence" : "业务规则原文：\"普通商品：7 天无理由退货\"",
+      "priority" : "P0",
+      "relatedArticleId" : null
+    },
+    "recommendation" : {
+      "action" : "修改",
+      "detail" : "按当前业务规则改写答案，改写后需与规则原文逐条核对",
+      "suggestedAnswer" : "普通商品：7 天无理由退货；质量问题：30 天内可退换；非质量问题退货运费：买家承担；质量问题退货运费：商家承担。"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "KB039",
+      "question" : "退货政策是什么？",
+      "type" : "OUTDATED",
+      "description" : "【退货运费规则过时】答案称所有退货运费均由商家承担，当前规则为：非质量问题退货运费买家承担，质量问题商家承担",
+      "evidence" : "业务规则原文：\"非质量问题退货运费：买家承担；质量问题退货运费：商家承担\"",
+      "priority" : "P0",
+      "relatedArticleId" : null
+    },
+    "recommendation" : {
+      "action" : "修改",
+      "detail" : "按当前业务规则改写答案，改写后需与规则原文逐条核对",
+      "suggestedAnswer" : "普通商品：7 天无理由退货；质量问题：30 天内可退换；非质量问题退货运费：买家承担；质量问题退货运费：商家承担。"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "KB039",
+      "question" : "退货政策是什么？",
+      "type" : "CONFLICT",
+      "description" : "【与 KB001 矛盾】答案事实说法不一致",
+      "evidence" : "本条 KB039 答案：\"支持30天无理由退货，所有退货运费商家承担。\"；对照条目 KB001（\"退货政策是什么？\"）答案：\"我们支持7天无理由退货，质量问题30天内可退换。非质量问题退货运费由买家承担。\"",
+      "priority" : "P0",
+      "relatedArticleId" : "KB001"
+    },
+    "recommendation" : {
+      "action" : "修改",
+      "detail" : "本条更新时间较新（2024-02-10），建议以本条为基准；请同步修正 KB001 中的矛盾说法",
+      "suggestedAnswer" : "支持30天无理由退货，所有退货运费商家承担。"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "KB032",
+      "question" : "商品有保修吗？",
+      "type" : "INCOMPLETE",
+      "description" : "【答案缺失】该条目答案为空，用户提问将无法获得任何回答",
+      "evidence" : "answer 字段为空字符串",
+      "priority" : "P1",
+      "relatedArticleId" : null
+    },
+    "recommendation" : {
+      "action" : "补全",
+      "detail" : "需业务方提供该问题的标准答案后补全；若该问题咨询量低且无法提供答案，评估后删除该条目",
+      "suggestedAnswer" : null
+    }
+  }, {
+    "issue" : {
+      "articleId" : "KB037",
+      "question" : "怎么注销账号？",
+      "type" : "INCOMPLETE",
+      "description" : "【答案缺失】该条目答案为空，用户提问将无法获得任何回答",
+      "evidence" : "answer 字段为空字符串",
+      "priority" : "P1",
+      "relatedArticleId" : null
+    },
+    "recommendation" : {
+      "action" : "补全",
+      "detail" : "需业务方提供该问题的标准答案后补全；若该问题咨询量低且无法提供答案，评估后删除该条目",
+      "suggestedAnswer" : null
+    }
+  }, {
+    "issue" : {
+      "articleId" : "NEW-01",
+      "question" : "普通商品是怎么规定的？",
+      "type" : "COVERAGE_GAP",
+      "description" : "【覆盖缺口】业务规则 \"普通商品：7 天无理由退货\" 未被任何知识库条目覆盖",
+      "evidence" : "业务规则摘要：退货政策 - 普通商品：7 天无理由退货",
+      "priority" : "P2",
+      "relatedArticleId" : null
+    },
+    "recommendation" : {
+      "action" : "新增",
+      "detail" : "知识库缺少该场景的条目，建议新增 FAQ；若已有相近条目，也可直接在相近条目中补充该信息",
+      "suggestedAnswer" : "普通商品：7 天无理由退货"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "NEW-02",
+      "question" : "质量问题是怎么规定的？",
+      "type" : "COVERAGE_GAP",
+      "description" : "【覆盖缺口】业务规则 \"质量问题：30 天内可退换\" 未被任何知识库条目覆盖",
+      "evidence" : "业务规则摘要：退货政策 - 质量问题：30 天内可退换",
+      "priority" : "P2",
+      "relatedArticleId" : null
+    },
+    "recommendation" : {
+      "action" : "新增",
+      "detail" : "知识库缺少该场景的条目，建议新增 FAQ；若已有相近条目，也可直接在相近条目中补充该信息",
+      "suggestedAnswer" : "质量问题：30 天内可退换"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "NEW-03",
+      "question" : "非质量问题退货运费是怎么规定的？",
+      "type" : "COVERAGE_GAP",
+      "description" : "【覆盖缺口】业务规则 \"非质量问题退货运费：买家承担\" 未被任何知识库条目覆盖",
+      "evidence" : "业务规则摘要：退货政策 - 非质量问题退货运费：买家承担",
+      "priority" : "P2",
+      "relatedArticleId" : null
+    },
+    "recommendation" : {
+      "action" : "新增",
+      "detail" : "知识库缺少该场景的条目，建议新增 FAQ；若已有相近条目，也可直接在相近条目中补充该信息",
+      "suggestedAnswer" : "非质量问题退货运费：买家承担"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "NEW-04",
+      "question" : "质量问题退货运费是怎么规定的？",
+      "type" : "COVERAGE_GAP",
+      "description" : "【覆盖缺口】业务规则 \"质量问题退货运费：商家承担\" 未被任何知识库条目覆盖",
+      "evidence" : "业务规则摘要：退货政策 - 质量问题退货运费：商家承担",
+      "priority" : "P2",
+      "relatedArticleId" : null
+    },
+    "recommendation" : {
+      "action" : "新增",
+      "detail" : "知识库缺少该场景的条目，建议新增 FAQ；若已有相近条目，也可直接在相近条目中补充该信息",
+      "suggestedAnswer" : "质量问题退货运费：商家承担"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "NEW-05",
+      "question" : "合作快递是怎么规定的？",
+      "type" : "COVERAGE_GAP",
+      "description" : "【覆盖缺口】业务规则 \"合作快递：中通、韵达、圆通（系统自动分配）\" 未被任何知识库条目覆盖",
+      "evidence" : "业务规则摘要：发货与物流 - 合作快递：中通、韵达、圆通（系统自动分配）",
+      "priority" : "P2",
+      "relatedArticleId" : null
+    },
+    "recommendation" : {
+      "action" : "新增",
+      "detail" : "知识库缺少该场景的条目，建议新增 FAQ；若已有相近条目，也可直接在相近条目中补充该信息",
+      "suggestedAnswer" : "合作快递：中通、韵达、圆通（系统自动分配）"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "NEW-06",
+      "question" : "到货时间是怎么规定的？",
+      "type" : "COVERAGE_GAP",
+      "description" : "【覆盖缺口】业务规则 \"到货时间：一般 3-5 天\" 未被任何知识库条目覆盖",
+      "evidence" : "业务规则摘要：发货与物流 - 到货时间：一般 3-5 天",
+      "priority" : "P2",
+      "relatedArticleId" : null
+    },
+    "recommendation" : {
+      "action" : "新增",
+      "detail" : "知识库缺少该场景的条目，建议新增 FAQ；若已有相近条目，也可直接在相近条目中补充该信息",
+      "suggestedAnswer" : "到货时间：一般 3-5 天"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "NEW-07",
+      "question" : "支付是怎么规定的？",
+      "type" : "COVERAGE_GAP",
+      "description" : "【覆盖缺口】业务规则 \"支持：微信、支付宝、银行卡、花呗、信用卡\" 未被任何知识库条目覆盖",
+      "evidence" : "业务规则摘要：支付 - 支持：微信、支付宝、银行卡、花呗、信用卡",
+      "priority" : "P2",
+      "relatedArticleId" : null
+    },
+    "recommendation" : {
+      "action" : "新增",
+      "detail" : "知识库缺少该场景的条目，建议新增 FAQ；若已有相近条目，也可直接在相近条目中补充该信息",
+      "suggestedAnswer" : "支持：微信、支付宝、银行卡、花呗、信用卡"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "NEW-08",
+      "question" : "支付是怎么规定的？",
+      "type" : "COVERAGE_GAP",
+      "description" : "【覆盖缺口】业务规则 \"不支持：货到付款\" 未被任何知识库条目覆盖",
+      "evidence" : "业务规则摘要：支付 - 不支持：货到付款",
+      "priority" : "P2",
+      "relatedArticleId" : null
+    },
+    "recommendation" : {
+      "action" : "新增",
+      "detail" : "知识库缺少该场景的条目，建议新增 FAQ；若已有相近条目，也可直接在相近条目中补充该信息",
+      "suggestedAnswer" : "不支持：货到付款"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "NEW-09",
+      "question" : "发票是怎么规定的？",
+      "type" : "COVERAGE_GAP",
+      "description" : "【覆盖缺口】业务规则 \"支持电子发票（订单详情页申请）\" 未被任何知识库条目覆盖",
+      "evidence" : "业务规则摘要：发票 - 支持电子发票（订单详情页申请）",
+      "priority" : "P2",
+      "relatedArticleId" : null
+    },
+    "recommendation" : {
+      "action" : "新增",
+      "detail" : "知识库缺少该场景的条目，建议新增 FAQ；若已有相近条目，也可直接在相近条目中补充该信息",
+      "suggestedAnswer" : "支持电子发票（订单详情页申请）"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "NEW-10",
+      "question" : "发票是怎么规定的？",
+      "type" : "COVERAGE_GAP",
+      "description" : "【覆盖缺口】业务规则 \"不支持纸质发票\" 未被任何知识库条目覆盖",
+      "evidence" : "业务规则摘要：发票 - 不支持纸质发票",
+      "priority" : "P2",
+      "relatedArticleId" : null
+    },
+    "recommendation" : {
+      "action" : "新增",
+      "detail" : "知识库缺少该场景的条目，建议新增 FAQ；若已有相近条目，也可直接在相近条目中补充该信息",
+      "suggestedAnswer" : "不支持纸质发票"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "NEW-11",
+      "question" : "普通会员是怎么规定的？",
+      "type" : "COVERAGE_GAP",
+      "description" : "【覆盖缺口】业务规则 \"普通会员：注册即享\" 未被任何知识库条目覆盖",
+      "evidence" : "业务规则摘要：会员等级 - 普通会员：注册即享",
+      "priority" : "P2",
+      "relatedArticleId" : null
+    },
+    "recommendation" : {
+      "action" : "新增",
+      "detail" : "知识库缺少该场景的条目，建议新增 FAQ；若已有相近条目，也可直接在相近条目中补充该信息",
+      "suggestedAnswer" : "普通会员：注册即享"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "NEW-12",
+      "question" : "银卡会员是怎么规定的？",
+      "type" : "COVERAGE_GAP",
+      "description" : "【覆盖缺口】业务规则 \"银卡会员：累计消费满 2000 元，享 95 折\" 未被任何知识库条目覆盖",
+      "evidence" : "业务规则摘要：会员等级 - 银卡会员：累计消费满 2000 元，享 95 折",
+      "priority" : "P2",
+      "relatedArticleId" : null
+    },
+    "recommendation" : {
+      "action" : "新增",
+      "detail" : "知识库缺少该场景的条目，建议新增 FAQ；若已有相近条目，也可直接在相近条目中补充该信息",
+      "suggestedAnswer" : "银卡会员：累计消费满 2000 元，享 95 折"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "NEW-13",
+      "question" : "金卡会员是怎么规定的？",
+      "type" : "COVERAGE_GAP",
+      "description" : "【覆盖缺口】业务规则 \"金卡会员：累计消费满 8000 元，享 9 折 + 优先客服\" 未被任何知识库条目覆盖",
+      "evidence" : "业务规则摘要：会员等级 - 金卡会员：累计消费满 8000 元，享 9 折 + 优先客服",
+      "priority" : "P2",
+      "relatedArticleId" : null
+    },
+    "recommendation" : {
+      "action" : "新增",
+      "detail" : "知识库缺少该场景的条目，建议新增 FAQ；若已有相近条目，也可直接在相近条目中补充该信息",
+      "suggestedAnswer" : "金卡会员：累计消费满 8000 元，享 9 折 + 优先客服"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "NEW-14",
+      "question" : "当前活动是怎么规定的？",
+      "type" : "COVERAGE_GAP",
+      "description" : "【覆盖缺口】业务规则 \"当前活动：满 200 减 20、满 500 减 60\" 未被任何知识库条目覆盖",
+      "evidence" : "业务规则摘要：优惠券 - 当前活动：满 200 减 20、满 500 减 60",
+      "priority" : "P2",
+      "relatedArticleId" : null
+    },
+    "recommendation" : {
+      "action" : "新增",
+      "detail" : "知识库缺少该场景的条目，建议新增 FAQ；若已有相近条目，也可直接在相近条目中补充该信息",
+      "suggestedAnswer" : "当前活动：满 200 减 20、满 500 减 60"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "NEW-15",
+      "question" : "优惠券是怎么规定的？",
+      "type" : "COVERAGE_GAP",
+      "description" : "【覆盖缺口】业务规则 \"优惠券不叠加使用\" 未被任何知识库条目覆盖",
+      "evidence" : "业务规则摘要：优惠券 - 优惠券不叠加使用",
+      "priority" : "P2",
+      "relatedArticleId" : null
+    },
+    "recommendation" : {
+      "action" : "新增",
+      "detail" : "知识库缺少该场景的条目，建议新增 FAQ；若已有相近条目，也可直接在相近条目中补充该信息",
+      "suggestedAnswer" : "优惠券不叠加使用"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "NEW-16",
+      "question" : "在线客服是怎么规定的？",
+      "type" : "COVERAGE_GAP",
+      "description" : "【覆盖缺口】业务规则 \"在线客服：9:00-22:00\" 未被任何知识库条目覆盖",
+      "evidence" : "业务规则摘要：客服渠道 - 在线客服：9:00-22:00",
+      "priority" : "P2",
+      "relatedArticleId" : null
+    },
+    "recommendation" : {
+      "action" : "新增",
+      "detail" : "知识库缺少该场景的条目，建议新增 FAQ；若已有相近条目，也可直接在相近条目中补充该信息",
+      "suggestedAnswer" : "在线客服：9:00-22:00"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "NEW-17",
+      "question" : "电话客服是怎么规定的？",
+      "type" : "COVERAGE_GAP",
+      "description" : "【覆盖缺口】业务规则 \"电话客服：9:00-18:00\" 未被任何知识库条目覆盖",
+      "evidence" : "业务规则摘要：客服渠道 - 电话客服：9:00-18:00",
+      "priority" : "P2",
+      "relatedArticleId" : null
+    },
+    "recommendation" : {
+      "action" : "新增",
+      "detail" : "知识库缺少该场景的条目，建议新增 FAQ；若已有相近条目，也可直接在相近条目中补充该信息",
+      "suggestedAnswer" : "电话客服：9:00-18:00"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "NEW-18",
+      "question" : "邮件客服是怎么规定的？",
+      "type" : "COVERAGE_GAP",
+      "description" : "【覆盖缺口】业务规则 \"邮件客服：24 小时内回复\" 未被任何知识库条目覆盖",
+      "evidence" : "业务规则摘要：客服渠道 - 邮件客服：24 小时内回复",
+      "priority" : "P2",
+      "relatedArticleId" : null
+    },
+    "recommendation" : {
+      "action" : "新增",
+      "detail" : "知识库缺少该场景的条目，建议新增 FAQ；若已有相近条目，也可直接在相近条目中补充该信息",
+      "suggestedAnswer" : "邮件客服：24 小时内回复"
+    }
+  } ]
+}

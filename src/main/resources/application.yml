@@ -1,0 +1,48 @@
+server:
+  port: 8080
+
+spring:
+  main:
+    banner-mode: off
+  threads:
+    virtual:
+      enabled: true   # Boot 4 虚拟线程
+
+  # MySQL 数据源：记录扫描信息、统计信息、治理报告与问题清单
+  datasource:
+    url: ${MYSQL_URL:jdbc:mysql://192.168.31.83:13309/kb_governance?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai}
+    username: ${MYSQL_USER:user}
+    password: ${MYSQL_PASSWORD:123456}
+  jpa:
+    hibernate:
+      ddl-auto: update   # 自动建表/更新表结构
+    open-in-view: false
+
+  # Spring AI 2.0：chat 模型开关与 kb.llm.mode 联动（mock → 不启用自动配置；openai → 官方自动配置创建 ChatModel）
+  ai:
+    model:
+      chat: ${kb.llm.mode:mock}
+      embedding: none
+    openai:
+      base-url: ${OPENAI_BASE_URL:https://ws-pc6kgqkr5hhtgyvu.cn-beijing.maas.aliyuncs.com/compatible-mode/v1}
+      api-key: ${DASHSCOPE_OPENAI_API_KEY:}
+      chat:
+        model: ${MODEL_NAME:qwen3-vl-235b-a22b-thinking}
+
+kb:
+  # 输入数据（相对项目根目录 kb-governance/）
+  articles-file: ../file/task6_kb_articles.json
+  context-file: ../file/task6_business_context.md
+  # 输出目录
+  output-dir: output
+  llm:
+    # mock：确定性启发式模拟（离线可跑）；openai：Spring AI 2.0 调用 OpenAI 兼容 API（连接参数见 spring.ai.openai.*）
+    mode: openai
+  similarity:
+    question-threshold: 0.6   # 问题相似度阈值（疑似重复）
+    answer-threshold: 0.45    # 答案相似度阈值
+
+logging:
+  level:
+    root: WARN
+    com.xd.kbgovernance: DEBUG
