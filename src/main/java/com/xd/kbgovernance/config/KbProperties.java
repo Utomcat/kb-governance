@@ -11,10 +11,10 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 public class KbProperties {
 
     /** 知识库 JSON 文件路径 */
-    private String articlesFile = "../file/task6_kb_articles.json";
+    private String articlesFile = "file/task6_kb_articles.json";
 
     /** 业务规则摘要 Markdown 文件路径 */
-    private String contextFile = "../file/task6_business_context.md";
+    private String contextFile = "file/task6_business_context.md";
 
     /** 输出目录 */
     private String outputDir = "output";

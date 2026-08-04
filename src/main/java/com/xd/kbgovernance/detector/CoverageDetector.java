@@ -10,8 +10,7 @@ import com.xd.kbgovernance.model.Issue;
 import com.xd.kbgovernance.model.IssueType;
 import com.xd.kbgovernance.model.KbArticle;
 import lombok.RequiredArgsConstructor;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -26,11 +25,10 @@ import java.util.concurrent.atomic.AtomicInteger;
  * 覆盖判定词 = 规则主语（：前部分）+ 规则中出现的关键业务词；
  * 准确性问题（覆盖但说法错误）由过时检测负责，不在此处判定。
  */
+@Slf4j
 @Component
 @RequiredArgsConstructor
 public class CoverageDetector implements IssueDetector {
-
-    private static final Logger log = LoggerFactory.getLogger(CoverageDetector.class);
 
     /** 关键业务词表：用于从规则文本中提取覆盖判定词 */
     private static final List<String> KEY_TERMS = List.of(

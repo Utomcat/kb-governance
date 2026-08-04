@@ -2,8 +2,7 @@ package com.xd.kbgovernance.llm;
 
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.node.ObjectNode;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.model.ChatModel;
 
@@ -15,9 +14,9 @@ import org.springframework.ai.chat.model.ChatModel;
  * 启用开关为 kb.llm.mode=openai（与 spring.ai.model.chat 联动）。
  * 应用层另有 3 次退避重试兜底，失败时返回带 error 字段的 JSON。
  */
+@Slf4j
 public class SpringAiLlmClient implements LlmClient {
 
-    private static final Logger log = LoggerFactory.getLogger(SpringAiLlmClient.class);
     private static final int MAX_RETRIES = 3;
 
     private static final String SYSTEM_PROMPT = """

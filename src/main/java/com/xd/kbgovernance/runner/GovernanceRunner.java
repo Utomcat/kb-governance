@@ -15,8 +15,7 @@ import com.xd.kbgovernance.persistence.ScanPersistenceService;
 import com.xd.kbgovernance.report.MarkdownReportGenerator;
 import com.xd.kbgovernance.report.ReportModel;
 import lombok.RequiredArgsConstructor;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
@@ -32,11 +31,10 @@ import java.util.Map;
 /**
  * 治理流程编排：加载数据 → 运行全部检测器 → 生成治理建议 → 输出报告。
  */
+@Slf4j
 @Component
 @RequiredArgsConstructor
 public class GovernanceRunner implements CommandLineRunner {
-
-    private static final Logger log = LoggerFactory.getLogger(GovernanceRunner.class);
 
     private final KbProperties properties;
     private final KbArticleLoader articleLoader;
@@ -87,8 +85,8 @@ public class GovernanceRunner implements CommandLineRunner {
                 .llmMode(llmClient.mode())
                 .build();
 
-        // 4. 输出结果
-        Path outputDir = Path.of(properties.getOutputDir());
+        // 4. 输出结果（按 LLM 模式分子目录：output/mock/ 或 output/openai/）
+        Path outputDir = Path.of(properties.getOutputDir()).resolve(llmClient.mode());
         Files.createDirectories(outputDir);
 
         ObjectMapper writer = new ObjectMapper();

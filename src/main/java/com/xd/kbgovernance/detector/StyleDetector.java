@@ -9,8 +9,7 @@ import com.xd.kbgovernance.model.Issue;
 import com.xd.kbgovernance.model.IssueType;
 import com.xd.kbgovernance.model.KbArticle;
 import lombok.RequiredArgsConstructor;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -20,11 +19,10 @@ import java.util.List;
  * 表述/风格检测器：交给 LLM 判断答案语气是否专业、可操作。
  * mock 模式下用口语化词表启发式兜底。
  */
+@Slf4j
 @Component
 @RequiredArgsConstructor
 public class StyleDetector implements IssueDetector {
-
-    private static final Logger log = LoggerFactory.getLogger(StyleDetector.class);
 
     private final LlmClient llmClient;
     private final ObjectMapper objectMapper = new ObjectMapper();

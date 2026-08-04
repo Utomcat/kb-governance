@@ -101,7 +101,7 @@ curl -OJ http://localhost:8080/api/scans/latest/issues
 
 运行产出（双通道）：
 
-- 文件：`output/issues.json`（结构化问题清单）+ `output/governance_report.md`（治理报告）
+- 文件：`output/{mode}/issues.json`（结构化问题清单）+ `output/{mode}/governance_report.md`（治理报告），其中 `{mode}` 为当前 LLM 模式（`mock` / `openai`），两种模式的产出互不覆盖
 - MySQL：`scan_record` / `issue_record` / `report_record` 三张表，可通过 REST API 查询与下载
 
 ## 八、配置项（application.yml）
@@ -122,9 +122,9 @@ spring:
       chat.model: ${MODEL_NAME:qwen-plus}          # 模型名（必须是接口实际可用的模型，可用 GET /v1/models 查询）
 
 kb:
-  articles-file: ../file/task6_kb_articles.json   # 知识库 JSON
-  context-file: ../file/task6_business_context.md # 业务规则摘要
-  output-dir: output
+  articles-file: file/task6_kb_articles.json    # 知识库 JSON（项目内 file/ 目录）
+  context-file: file/task6_business_context.md  # 业务规则摘要
+  output-dir: output                            # 产出写入 output/{llm.mode}/（mock 与 openai 隔离）
   llm:
     mode: openai                      # mock / openai
   similarity:
@@ -136,6 +136,7 @@ kb:
 
 ```
 kb-governance/
+├── file/                                 # 输入数据：task6_kb_articles.json + task6_business_context.md
 ├── src/main/java/com/xd/kbgovernance/
 │   ├── KbGovernanceApplication.java      # Spring Boot 入口
 │   ├── model/                            # KbArticle/Issue/IssueType/Priority/Recommendation/BusinessRule
@@ -150,7 +151,7 @@ kb-governance/
 │   ├── config/                           # KbProperties / LlmConfig
 │   └── util/                             # TextSimilarity / FactExtractor
 ├── src/test/java/...                     # 41 个单元测试（检测器 + 工具类 + 建议引擎）
-└── output/                               # issues.json + governance_report.md
+└── output/                               # 按模式分子目录：mock/ 与 openai/ 各自包含 issues.json + governance_report.md
 ```
 
 ## 十、AI 工具使用说明

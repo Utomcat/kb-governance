@@ -11,8 +11,7 @@ import com.xd.kbgovernance.model.IssueType;
 import com.xd.kbgovernance.model.KbArticle;
 import com.xd.kbgovernance.util.TextSimilarity;
 import lombok.RequiredArgsConstructor;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -28,11 +27,10 @@ import java.util.Set;
  * </ol>
  * 每个重复对只报告一次（报告在 ID 较大的条目上，关联 ID 较小的条目）。
  */
+@Slf4j
 @Component
 @RequiredArgsConstructor
 public class DuplicateDetector implements IssueDetector {
-
-    private static final Logger log = LoggerFactory.getLogger(DuplicateDetector.class);
 
     private final LlmClient llmClient;
     private final KbProperties properties;

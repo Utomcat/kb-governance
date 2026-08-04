@@ -30,10 +30,10 @@ spring:
         model: ${MODEL_NAME:qwen3-vl-235b-a22b-thinking}
 
 kb:
-  # 输入数据（相对项目根目录 kb-governance/）
-  articles-file: ../file/task6_kb_articles.json
-  context-file: ../file/task6_business_context.md
-  # 输出目录
+  # 输入数据（位于项目内 kb-governance/file/，相对项目根目录）
+  articles-file: file/task6_kb_articles.json
+  context-file: file/task6_business_context.md
+  # 输出根目录，实际产出写入 output/{llm.mode}/（按 mock / openai 模式隔离）
   output-dir: output
   llm:
     # mock：确定性启发式模拟（离线可跑）；openai：Spring AI 2.0 调用 OpenAI 兼容 API（连接参数见 spring.ai.openai.*）
