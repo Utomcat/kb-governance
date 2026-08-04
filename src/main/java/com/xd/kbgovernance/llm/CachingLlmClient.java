@@ -61,7 +61,7 @@ public final class CachingLlmClient implements LlmClient {
         if (response == null) {
             return true;
         }
-        if (response.indexOf("\"error\"") < 0) {
+        if (!response.contains("\"error\"")) {
             return false;
         }
         try {
