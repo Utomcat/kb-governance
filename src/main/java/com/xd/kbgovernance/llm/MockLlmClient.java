@@ -15,6 +15,7 @@ import java.util.Map;
  * <p>
  * 保证无网络环境下完整跑通全流程，且结果可复现，用于演示与单元测试。
  */
+@SuppressWarnings("unused")
 public class MockLlmClient implements LlmClient {
 
     private static final List<String> STYLE_MARKERS = List.of("哦", "哈", "亲", "嘛", "不管理", "不归我们管");

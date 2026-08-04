@@ -21,7 +21,6 @@ import java.time.Duration;
  */
 @Configuration
 @EnableConfigurationProperties(KbProperties.class)
-@SuppressWarnings("SpringJavaInjectionPointsAutowiringInspection")
 public class LlmConfig {
 
     /** 供检测器/Runner 使用的 tools.jackson ObjectMapper */

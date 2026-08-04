@@ -17,6 +17,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * 重复条目检测器：
@@ -60,7 +61,7 @@ public class DuplicateDetector implements IssueDetector {
         // 2. LLM 并行语义确认（仅对候选对调用，避免全量网络开销）
         int concurrency = properties.getLlm().getConcurrency();
         List<Issue> confirmed = ParallelTasks.map(candidates, this::confirmAndReport, concurrency);
-        return confirmed.stream().filter(issue -> issue != null).toList();
+        return confirmed.stream().filter(Objects::nonNull).toList();
     }
 
     /** 单个候选对：LLM 确认重复后生成 Issue（报告在 ID 较大的条目上），非重复返回 null */
