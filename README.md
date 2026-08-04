@@ -136,7 +136,7 @@ mvn spring-boot:run
 # 离线 mock 模式（无需网络与 API Key）
 mvn spring-boot:run -Dspring-boot.run.arguments="--kb.llm.mode=mock"
 
-# 运行单元测试（41 个，纯离线）
+# 运行单元测试（58 个，纯离线）
 mvn test
 
 # 验证 API
@@ -204,6 +204,6 @@ kb-governance/
 │   ├── web/                              # GovernanceApiController（查询与下载 API）
 │   ├── config/                           # KbProperties / LlmConfig
 │   └── util/                             # TextSimilarity / FactExtractor / RetrySupport / DegradationSupport
-├── src/test/java/...                     # 41 个单元测试（检测器 + 工具类 + 建议引擎）
+├── src/test/java/...                     # 58 个单元测试（检测器 + 工具类 + 报告模型 + 建议引擎）
 └── output/                               # 按模式分子目录：mock/ 与 openai/ 各自包含 issues.json + governance_report.md
 ```

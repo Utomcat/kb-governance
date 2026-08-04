@@ -61,9 +61,11 @@ public class GovernanceScanService {
             log.info("已加载知识库条目 {} 条，业务规则 {} 条", articles.size(), rules.size());
 
             Map<String, KbArticle> articleMap = new LinkedHashMap<>();
-            articles.forEach(a -> articleMap.put(a.id(), a));
             Map<String, String> categoryById = new LinkedHashMap<>();
-            articles.forEach(a -> categoryById.put(a.id(), a.category()));
+            for (KbArticle article : articles) {
+                articleMap.put(article.id(), article);
+                categoryById.put(article.id(), article.category());
+            }
 
             // 2. 运行全部检测器
             List<Issue> allIssues = new ArrayList<>();

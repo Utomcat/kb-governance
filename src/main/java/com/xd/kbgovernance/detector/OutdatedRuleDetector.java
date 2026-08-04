@@ -33,6 +33,7 @@ public final class OutdatedRuleDetector implements IssueDetector {
 
     private static final Pattern NO_REASON = Pattern.compile("(\\d+)\\s*天无理由");
     private static final Pattern SHIP_HOURS = Pattern.compile("(\\d+)\\s*小时内发货");
+    private static final Pattern SHIP_HOURS_ANY = Pattern.compile("(\\d+)\\s*小时内");
     private static final Pattern CS_TIME_RANGE = Pattern.compile("(\\d{1,2}:\\d{2})\\s*[-~～]\\s*(\\d{1,2}:\\d{2})");
 
     @Override
@@ -218,7 +219,7 @@ public final class OutdatedRuleDetector implements IssueDetector {
                 String raw = rule.fact();
                 Matcher m;
                 if (rule.topic().contains("发货") || rule.topic().contains("物流")) {
-                    m = Pattern.compile("(\\d+)\\s*小时内").matcher(fact);
+                    m = SHIP_HOURS_ANY.matcher(fact);
                     if (fact.contains("发货") && m.find() && facts.shipHours < 0) {
                         facts.shipHours = Integer.parseInt(m.group(1));
                         facts.shipRule = raw;

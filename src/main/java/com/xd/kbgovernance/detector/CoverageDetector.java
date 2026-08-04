@@ -9,6 +9,7 @@ import com.xd.kbgovernance.model.BusinessRule;
 import com.xd.kbgovernance.model.Issue;
 import com.xd.kbgovernance.model.IssueType;
 import com.xd.kbgovernance.model.KbArticle;
+import com.xd.kbgovernance.report.ReportModel;
 import com.xd.kbgovernance.util.DegradationSupport;
 import com.xd.kbgovernance.util.ParallelTasks;
 import lombok.RequiredArgsConstructor;
@@ -74,7 +75,7 @@ public final class CoverageDetector implements IssueDetector {
             if (covered == null || covered) {
                 continue;
             }
-            String newId = String.format("NEW-%02d", seq.getAndIncrement());
+            String newId = String.format(ReportModel.NEW_ARTICLE_PREFIX + "%02d", seq.getAndIncrement());
             String suggestedQuestion = buildQuestion(rule);
             issues.add(Issue.of(newId, suggestedQuestion, IssueType.COVERAGE_GAP,
                     String.format("【覆盖缺口】业务规则 \"%s\" 未被任何知识库条目覆盖", rule.fact()),

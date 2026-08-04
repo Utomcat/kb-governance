@@ -20,6 +20,14 @@ import java.util.Set;
  */
 public record ReportModel(int totalArticles, List<Finding> findings, String llmMode, ScanStatistics statistics) {
 
+    /** 覆盖缺口建议新增条目的虚拟 articleId 前缀 */
+    public static final String NEW_ARTICLE_PREFIX = "NEW-";
+
+    /** 是否为建议新增的虚拟条目（不计入问题条目数） */
+    public static boolean isVirtualArticle(String articleId) {
+        return articleId != null && articleId.startsWith(NEW_ARTICLE_PREFIX);
+    }
+
     /**
      * 问题条目 + 对应治理建议
      */
@@ -55,7 +63,7 @@ public record ReportModel(int totalArticles, List<Finding> findings, String llmM
             byType.merge(issue.type(), 1L, Long::sum);
             byPriority.merge(issue.priority(), 1L, Long::sum);
             String id = issue.articleId();
-            if (!id.startsWith("NEW-")) {
+            if (!isVirtualArticle(id)) {
                 problemArticleIds.add(id);
             }
         }
@@ -89,7 +97,7 @@ public record ReportModel(int totalArticles, List<Finding> findings, String llmM
     public Map<String, Long> countByCategory(Map<String, String> categoryById) {
         Map<String, Long> map = new LinkedHashMap<>();
         findings.stream()
-                .filter(f -> !f.issue().articleId().startsWith("NEW-"))
+                .filter(f -> !isVirtualArticle(f.issue().articleId()))
                 .map(f -> categoryById.getOrDefault(f.issue().articleId(), "未知"))
                 .forEach(c -> map.merge(c, 1L, Long::sum));
         return map;
