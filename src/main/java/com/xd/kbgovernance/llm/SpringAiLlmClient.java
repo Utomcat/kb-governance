@@ -4,6 +4,7 @@ import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.node.ArrayNode;
 import tools.jackson.databind.node.ObjectNode;
+import com.xd.kbgovernance.util.RetrySupport;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.MediaType;
 import org.springframework.web.client.RestClient;
@@ -18,27 +19,31 @@ import org.springframework.web.client.RestClient;
  * </ul>
  * 连接参数复用 spring.ai.openai.* 配置（base-url / api-key / chat.options.model），
  * HTTP 超时由 spring.http.client.* 控制（自动配置 RestClient.Builder 继承生效）。
- * 应用层另有 3 次退避重试兜底，失败时返回带 error 字段的 JSON。
+ * 重试策略统一委托 {@link RetrySupport}（次数/退避可配），失败时返回带 error 字段的 JSON。
  */
 @Slf4j
-public class SpringAiLlmClient implements LlmClient {
-
-    private static final int MAX_RETRIES = 3;
+public final class SpringAiLlmClient implements LlmClient {
 
     private static final String SYSTEM_PROMPT = """
             你是知识库质量审核专家。输入是 JSON 格式的检测任务，请严格按任务要求判断，
             只返回 JSON 结果，不要输出任何其他内容。""";
 
-    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final ObjectMapper objectMapper;
     private final RestClient restClient;
     private final String apiKey;
     private final String model;
+    private final int maxRetries;
+    private final long retryDelayMs;
 
-    public SpringAiLlmClient(RestClient.Builder restClientBuilder, String baseUrl, String apiKey, String model) {
+    public SpringAiLlmClient(RestClient.Builder restClientBuilder, String baseUrl, String apiKey, String model,
+                             ObjectMapper objectMapper, int maxRetries, long retryDelayMs) {
         this.restClient = restClientBuilder.baseUrl(baseUrl).build();
         this.apiKey = apiKey;
         this.model = model;
-        log.info("LLM 客户端已初始化（RestClient 直连，model={}，baseUrl={}）", model, baseUrl);
+        this.objectMapper = objectMapper;
+        this.maxRetries = maxRetries;
+        this.retryDelayMs = retryDelayMs;
+        log.info("LLM 客户端已初始化（RestClient 直连，model={}，baseUrl={}，maxRetries={}）", model, baseUrl, maxRetries);
     }
 
     @Override
@@ -49,9 +54,8 @@ public class SpringAiLlmClient implements LlmClient {
     @Override
     public String ask(String taskJson) {
         String requestBody = buildRequest(taskJson);
-        Exception last = null;
-        for (int attempt = 1; attempt <= MAX_RETRIES; attempt++) {
-            try {
+        try {
+            return RetrySupport.execute("LLM 调用", maxRetries, retryDelayMs, () -> {
                 String responseBody = restClient.post()
                         .uri("/chat/completions")
                         .header("Authorization", "Bearer " + apiKey)
@@ -60,24 +64,16 @@ public class SpringAiLlmClient implements LlmClient {
                         .retrieve()
                         .body(String.class);
                 String content = extractContent(responseBody);
-                if (content != null && !content.isBlank()) {
-                    return content;
+                if (content == null || content.isBlank()) {
+                    throw new IllegalStateException("LLM 返回内容为空");
                 }
-                throw new IllegalStateException("LLM 返回内容为空");
-            } catch (Exception e) {
-                last = e;
-                log.warn("LLM 调用失败（第 {}/{} 次）：{}", attempt, MAX_RETRIES, e.getMessage());
-                try {
-                    Thread.sleep(1000L * attempt);
-                } catch (InterruptedException ie) {
-                    Thread.currentThread().interrupt();
-                    break;
-                }
-            }
+                return content;
+            });
+        } catch (Exception e) {
+            ObjectNode resp = objectMapper.createObjectNode();
+            resp.put("error", "LLM 调用失败: " + e.getMessage());
+            return resp.toString();
         }
-        ObjectNode resp = objectMapper.createObjectNode();
-        resp.put("error", "LLM 调用失败: " + last.getMessage());
-        return resp.toString();
     }
 
     /** 构造 chat/completions 请求体（system + user 两条消息） */

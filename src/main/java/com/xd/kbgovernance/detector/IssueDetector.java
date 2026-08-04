@@ -8,8 +8,12 @@ import java.util.List;
 
 /**
  * 问题检测器统一接口。每种问题类型一个实现，由 Spring 自动收集为检测器链。
+ * <p>
+ * JDK 21 sealed 接口：六类检测器构成封闭集合，明确扩展边界。
  */
-public interface IssueDetector {
+public sealed interface IssueDetector
+        permits ConflictDetector, CoverageDetector, DuplicateDetector,
+        IncompleteDetector, OutdatedRuleDetector, StyleDetector {
 
     /**
      * 扫描知识库，返回发现的问题列表。

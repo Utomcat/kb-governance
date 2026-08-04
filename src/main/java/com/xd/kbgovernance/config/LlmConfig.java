@@ -42,21 +42,37 @@ public class LlmConfig {
 
     @Bean
     @ConditionalOnProperty(prefix = "kb.llm", name = "mode", havingValue = "mock", matchIfMissing = true)
-    public LlmClient mockLlmClient(KbProperties properties) {
-        return withCache(new MockLlmClient(), properties);
+    public LlmClient mockLlmClient(KbProperties properties, ObjectMapper objectMapper) {
+        return withCache(new MockLlmClient(objectMapper), properties, objectMapper);
     }
 
     @Bean
     @ConditionalOnProperty(prefix = "kb.llm", name = "mode", havingValue = "openai")
-    public LlmClient springAiLlmClient(RestClient.Builder restClientBuilder, KbProperties properties) {
+    public LlmClient springAiLlmClient(RestClient.Builder restClientBuilder, KbProperties properties, ObjectMapper objectMapper) {
         KbProperties.Llm llm = properties.getLlm();
+        validateOpenAiConfig(llm);
         return withCache(new SpringAiLlmClient(
-                restClientBuilder, llm.getBaseUrl(), llm.getApiKey(), llm.getModel()), properties);
+                restClientBuilder, llm.getBaseUrl(), llm.getApiKey(), llm.getModel(), objectMapper,
+                llm.getRetryTimes(), llm.getRetryDelayMs()), properties, objectMapper);
+    }
+
+    /** openai 模式关键配置 fail-fast 校验，避免启动后首次调用才报错 */
+    private void validateOpenAiConfig(KbProperties.Llm llm) {
+        if (llm.getApiKey() == null || llm.getApiKey().isBlank()) {
+            throw new IllegalStateException(
+                    "openai 模式未配置 kb.llm.api-key（建议用环境变量 DASHSCOPE_OPENAI_API_KEY 注入），无法调用 LLM");
+        }
+        if (llm.getBaseUrl() == null || llm.getBaseUrl().isBlank()) {
+            throw new IllegalStateException("openai 模式未配置 kb.llm.base-url");
+        }
+        if (llm.getModel() == null || llm.getModel().isBlank()) {
+            throw new IllegalStateException("openai 模式未配置 kb.llm.model");
+        }
     }
 
     /** 按配置决定是否包装 Caffeine 响应缓存 */
-    private LlmClient withCache(LlmClient client, KbProperties properties) {
+    private LlmClient withCache(LlmClient client, KbProperties properties, ObjectMapper objectMapper) {
         KbProperties.Llm llm = properties.getLlm();
-        return llm.isCacheEnabled() ? new CachingLlmClient(client, llm.getCacheMaxSize()) : client;
+        return llm.isCacheEnabled() ? new CachingLlmClient(client, llm.getCacheMaxSize(), objectMapper) : client;
     }
 }

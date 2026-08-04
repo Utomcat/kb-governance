@@ -18,7 +18,7 @@ import java.util.List;
  * </ul>
  */
 @Component
-public class IncompleteDetector implements IssueDetector {
+public final class IncompleteDetector implements IssueDetector {
 
     private static final int MIN_ANSWER_LENGTH = 10;
     private static final List<String> EVASIVE_PATTERNS = List.of("不知道", "无法回答", "不清楚");

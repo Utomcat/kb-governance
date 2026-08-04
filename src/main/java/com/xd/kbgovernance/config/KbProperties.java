@@ -42,6 +42,10 @@ public class KbProperties {
         private int styleBatchSize = 10;
         /** 覆盖检测批量大小（每批合并的规则数） */
         private int coverageBatchSize = 5;
+        /** LLM 调用失败最大重试次数 */
+        private int retryTimes = 3;
+        /** LLM 重试基础退避时长（毫秒，按次数线性递增） */
+        private long retryDelayMs = 1000;
     }
 
     @Data

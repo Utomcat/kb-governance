@@ -11,8 +11,11 @@ package com.xd.kbgovernance.llm;
  *   <li>coverage_check：判断某条业务规则是否被知识库覆盖</li>
  *   <li>style_check：判断答案表述是否存在风格问题</li>
  * </ul>
+ * <p>
+ * JDK 21 sealed 接口：实现集合封闭（mock / openai 直连 / 缓存装饰器），
+ * 便于对实现类型做穷举式 switch 模式匹配，也明确了扩展边界。
  */
-public interface LlmClient {
+public sealed interface LlmClient permits MockLlmClient, SpringAiLlmClient, CachingLlmClient {
 
     /** 当前模式：mock / real */
     String mode();

@@ -1,6 +1,6 @@
 # 知识库条目质量治理工具（kb-governance）
 
-基于 **Spring Boot 4.1.0 + JDK 21 + MySQL** 的知识库质量自动检测与治理建议工具（LLM 经 RestClient 直连 OpenAI 兼容接口，已做并行 + 批量 + 缓存性能优化，全量扫描约 30 秒）。
+基于 **Spring Boot 4.1.0 + JDK 21 + MySQL** 的知识库质量自动检测与治理建议工具（LLM 经 RestClient 直连 OpenAI 兼容接口，已做并行 + 批量 + 缓存 + 统计缓存 + 重试集中化 + 相似度分桶性能优化，统一 LLM 降级策略，全量扫描约 30 秒）。
 输入 40 条 FAQ 知识库条目（`file/task6_kb_articles.json`）与业务规则摘要（`file/task6_business_context.md`），自动检出问题条目、给出治理建议，输出 Markdown 治理报告，并将扫描记录、统计信息、治理报告与问题清单持久化到 MySQL，提供 REST API 供查询与下载。
 
 **GitHub 仓库地址**：`git@github.com:Utomcat/kb-governance.git`（HTTPS：[https://github.com/Utomcat/kb-governance](https://github.com/Utomcat/kb-governance)）
@@ -26,12 +26,12 @@
 |------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `OutdatedRuleDetector` | 规则引擎：把业务规则解析成事实表（发货时效、合作快递、否定项、会员门槛/折扣、优惠券面额、客服时段、无理由天数、运费承担方），与条目答案抽取的数值/实体逐项比对 |
 | `ConflictDetector`     | 对每条答案抽取结构化事实声明（claims），按声明维度找说法不同的候选对，交 LLM 确认矛盾点                                                                        |
-| `DuplicateDetector`    | 问题/答案文本 bigram Jaccard 相似度（阈值 0.6/0.45，可配置）筛疑似对，交 LLM 语义等价确认                                                                      |
+| `DuplicateDetector`    | 问题/答案文本 bigram Jaccard 相似度（阈值 0.6/0.45，可配置）筛疑似对；二元组集合预计算 + 上界剪枝 + 答案相似度按分类分桶，交 LLM 语义等价确认                                                                      |
 | `IncompleteDetector`   | 纯规则：答案为空、长度 <10 字、或仅含兜底话术                                                                                                                  |
 | `CoverageDetector`     | 反向检测：业务规则逐条与全部 FAQ 匹配（关键词 + LLM 语义判断），零覆盖项生成"建议新增"条目                                                                     |
 | `StyleDetector`        | LLM 判断语气专业性；mock 模式用口语化词表启发式兜底                                                                                                            |
 
-检测器通过 Spring 的 `List<IssueDetector>` 自动注入，`GovernanceRunner` 统一编排并合并结果。
+检测器通过 Spring 的 `List<IssueDetector>` 自动注入，由 `GovernanceScanService` 统一编排并合并结果（启动自动执行，也可经 `POST /api/scans/run` 按需触发）。
 
 ## 三、治理报告摘要
 
@@ -71,15 +71,16 @@
 - **LLM 在流程中的角色**：语义判断兜底（重复确认、矛盾点归纳、覆盖判断、风格评判）。规则引擎能确定性判定的（过时比对、空答案）不经过 LLM，保证核心结论可复现；LLM 只处理规则无法确定的语义层判断。
 - **mock 模式的价值**：以确定性启发式模拟 LLM 返回，使整套流程离线可跑、单测无需网络与 Key；切换 openai 模式后接口协议不变，检测器代码零改动。
 - **prompt 设计**：统一 JSON 任务协议（`task` 字段区分任务类型，含 `*_batch` 批量变体），要求模型返回结构化 JSON，由 Jackson 解析，避免自由文本解析的脆弱性。
-- **接入方式与兼容处理**：因目标 MaaS 端点返回非标准响应（顶层 `text` 字段而非 `choices`），客户端采用 RestClient 直连 `/chat/completions`，同时兼容标准 OpenAI 格式与该简化格式，并内置 3 次退避重试与 HTTP 超时保护。
-- **性能优化**：LLM 调用经虚拟线程并行（并发度可配）+ 风格/覆盖检测批量合并（40 条条目由约 100 次调用降至约 16 次）+ Caffeine 响应缓存（重复扫描秒级命中），全量扫描耗时从 12.5 分钟降至约 29 秒。
+- **接入方式与兼容处理**：因目标 MaaS 端点返回非标准响应（顶层 `text` 字段而非 `choices`），客户端采用 RestClient 直连 `/chat/completions`，同时兼容标准 OpenAI 格式与该简化格式，并内置统一重试（`RetrySupport`，次数/退避可配）与 HTTP 超时保护。
+- **性能优化**：LLM 调用经虚拟线程并行（并发度可配）+ 风格/覆盖检测批量合并（40 条条目由约 100 次调用降至约 16 次）+ Caffeine 响应缓存（重复扫描秒级命中）+ 重复检测二元组预计算、上界剪枝与分类分桶（降低两两比对规模）+ 报告统计一次遍历计算并缓存（`ScanStatistics`，报告生成/持久化/日志复用同一份），全量扫描耗时从 12.5 分钟降至约 29 秒。
+- **统一降级策略**：LLM 调用异常、返回错误响应或解析失败时，各检测器经 `DegradationSupport` 统一识别并 fail-closed 兜底（不产生新问题、覆盖检测按已覆盖处理），消除散落不一致的 try-catch，避免 LLM 故障时误报覆盖缺口。
 - **模型与参数**：默认 `qwen-max`，支持 `MODEL_NAME` / `OPENAI_BASE_URL` / `DASHSCOPE_OPENAI_API_KEY` 环境变量覆盖；本项目的设计、开发与调试全程借助 AI 编程助手完成。
 
 ## 五、LLM 双模式设计
 
 - 接口 `LlmClient.ask(taskJson)`：各检测器以 JSON 任务协议（`duplicate_check`/`conflict_check`/`coverage_check_batch`/`style_check_batch` 等）调用，约定返回 JSON。
 - **mock 模式**：`MockLlmClient` 内置确定性启发式规则，无网络环境可完整跑通、结果可复现，用于演示与单元测试。
-- **openai 模式（默认）**：`SpringAiLlmClient` 基于 `RestClient` 直连 OpenAI 兼容 `/chat/completions` 接口（连接参数见 `kb.llm.base-url/api-key/model`），兼容标准 `choices` 与部分 MaaS 网关的非标准 `text` 响应格式；应用层 3 次退避重试 + HTTP 超时保护（`spring.http.client.*`）。LLM 调用经虚拟线程并行（`kb.llm.concurrency`），风格/覆盖检测按批次合并请求，`CachingLlmClient`（Caffeine）按请求哈希缓存响应。
+- **openai 模式（默认）**：`SpringAiLlmClient` 基于 `RestClient` 直连 OpenAI 兼容 `/chat/completions` 接口（连接参数见 `kb.llm.base-url/api-key/model`），兼容标准 `choices` 与部分 MaaS 网关的非标准 `text` 响应格式；重试策略由 `RetrySupport` 统一管理（`kb.llm.retry-times` / `retry-delay-ms` 可配）+ HTTP 超时保护（`spring.http.client.*`）。LLM 调用经虚拟线程并行（`kb.llm.concurrency`），风格/覆盖检测按批次合并请求，`CachingLlmClient`（Caffeine）按请求哈希缓存响应。
 - 切换方式：`application.yml` 中 `kb.llm.mode`（`mock` / `openai`），或启动参数 `--kb.llm.mode=mock`，通过 `@ConditionalOnProperty` 注入对应 `LlmClient` 实现。
 
 ## 六、治理建议逻辑（RecommendationEngine）
@@ -118,6 +119,7 @@
 | GET  | `/api/scans/{scanId}/issues`     | 下载该次扫描的问题清单（`issues.json`，attachment）          |
 | GET  | `/api/scans/latest/report`       | 下载最新一次扫描的治理报告                                   |
 | GET  | `/api/scans/latest/issues`       | 下载最新一次扫描的问题清单                                   |
+| POST | `/api/scans/run`                 | 按需触发一次全量扫描（同步执行、写库，返回 `{success, scanId}`） |
 
 下载接口通过 `Content-Disposition: attachment` 返回（UTF-8 文件名编码）。
 
@@ -177,6 +179,8 @@ kb:
     cache-max-size: 1000              # 缓存最大条数
     style-batch-size: 10              # 风格检测每批合并条目数
     coverage-batch-size: 5            # 覆盖检测每批合并规则数
+    retry-times: 3                    # LLM 调用失败最大重试次数
+    retry-delay-ms: 1000              # 重试基础退避时长（ms，按次数线性递增）
   similarity:
     question-threshold: 0.6           # 问题相似度阈值
     answer-threshold: 0.45            # 答案相似度阈值
@@ -199,7 +203,7 @@ kb-governance/
 │   ├── persistence/                      # ScanRecord/IssueRecord/ReportRecord 实体 + Repository + ScanPersistenceService
 │   ├── web/                              # GovernanceApiController（查询与下载 API）
 │   ├── config/                           # KbProperties / LlmConfig
-│   └── util/                             # TextSimilarity / FactExtractor
+│   └── util/                             # TextSimilarity / FactExtractor / RetrySupport / DegradationSupport
 ├── src/test/java/...                     # 41 个单元测试（检测器 + 工具类 + 建议引擎）
 └── output/                               # 按模式分子目录：mock/ 与 openai/ 各自包含 issues.json + governance_report.md
 ```

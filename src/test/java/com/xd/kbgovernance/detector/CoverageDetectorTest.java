@@ -6,6 +6,7 @@ import com.xd.kbgovernance.model.BusinessRule;
 import com.xd.kbgovernance.model.Issue;
 import com.xd.kbgovernance.model.IssueType;
 import org.junit.jupiter.api.Test;
+import tools.jackson.databind.ObjectMapper;
 
 import java.util.List;
 
@@ -14,7 +15,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class CoverageDetectorTest {
 
-    private final CoverageDetector detector = new CoverageDetector(new MockLlmClient(), new KbProperties());
+    private final CoverageDetector detector = new CoverageDetector(new MockLlmClient(), new KbProperties(), new ObjectMapper());
 
     private final List<BusinessRule> rules = List.of(
             new BusinessRule("客服渠道", "邮件客服：24 小时内回复", false),

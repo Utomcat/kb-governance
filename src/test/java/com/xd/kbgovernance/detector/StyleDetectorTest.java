@@ -5,6 +5,7 @@ import com.xd.kbgovernance.llm.MockLlmClient;
 import com.xd.kbgovernance.model.Issue;
 import com.xd.kbgovernance.model.IssueType;
 import org.junit.jupiter.api.Test;
+import tools.jackson.databind.ObjectMapper;
 
 import java.util.List;
 
@@ -14,7 +15,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class StyleDetectorTest {
 
-    private final StyleDetector detector = new StyleDetector(new MockLlmClient(), new KbProperties());
+    private final StyleDetector detector = new StyleDetector(new MockLlmClient(), new KbProperties(), new ObjectMapper());
 
     @Test
     void flagsColloquialAnswer() {

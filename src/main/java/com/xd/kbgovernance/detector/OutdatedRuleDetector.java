@@ -29,7 +29,7 @@ import java.util.regex.Pattern;
  * </ol>
  */
 @Component
-public class OutdatedRuleDetector implements IssueDetector {
+public final class OutdatedRuleDetector implements IssueDetector {
 
     private static final Pattern NO_REASON = Pattern.compile("(\\d+)\\s*天无理由");
     private static final Pattern SHIP_HOURS = Pattern.compile("(\\d+)\\s*小时内发货");

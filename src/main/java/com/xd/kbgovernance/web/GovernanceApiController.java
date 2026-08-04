@@ -3,6 +3,7 @@ package com.xd.kbgovernance.web;
 import com.xd.kbgovernance.persistence.IssueRecordRepository;
 import com.xd.kbgovernance.persistence.ReportRecordRepository;
 import com.xd.kbgovernance.persistence.ScanRecordRepository;
+import com.xd.kbgovernance.service.GovernanceScanService;
 import com.xd.kbgovernance.web.dto.IssueRecordDto;
 import com.xd.kbgovernance.web.dto.ScanRecordDto;
 import com.xd.kbgovernance.web.mapper.GovernanceApiMapper;
@@ -13,11 +14,14 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.nio.charset.StandardCharsets;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 治理结果查询与下载 API。
@@ -38,6 +42,17 @@ public class GovernanceApiController {
     private final IssueRecordRepository issueRepository;
     private final ReportRecordRepository reportRepository;
     private final GovernanceApiMapper apiMapper;
+    private final GovernanceScanService scanService;
+
+    /** 按需触发一次治理扫描，返回扫描记录 ID（写库失败时 scanId 为 null，但文件产出仍保留） */
+    @PostMapping("/run")
+    public ResponseEntity<Map<String, Object>> runScan() {
+        Long scanId = scanService.runScan();
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("success", scanId != null);
+        body.put("scanId", scanId);
+        return ResponseEntity.accepted().body(body);
+    }
 
     /** 扫描记录列表（含统计信息） */
     @GetMapping

@@ -10,6 +10,7 @@ import com.xd.kbgovernance.model.BusinessRule;
 import com.xd.kbgovernance.model.Issue;
 import com.xd.kbgovernance.model.IssueType;
 import com.xd.kbgovernance.model.KbArticle;
+import com.xd.kbgovernance.util.DegradationSupport;
 import com.xd.kbgovernance.util.ParallelTasks;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -29,11 +30,11 @@ import java.util.Map;
 @Slf4j
 @Component
 @RequiredArgsConstructor
-public class StyleDetector implements IssueDetector {
+public final class StyleDetector implements IssueDetector {
 
     private final LlmClient llmClient;
     private final KbProperties properties;
-    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final ObjectMapper objectMapper;
 
     @Override
     public List<Issue> detect(List<KbArticle> articles, List<BusinessRule> rules) {
@@ -52,39 +53,37 @@ public class StyleDetector implements IssueDetector {
         return issues;
     }
 
-    /** 单批风格检测：一次 LLM 调用判定批内全部条目 */
+    /** 单批风格检测：一次 LLM 调用判定批内全部条目；降级时不产生问题（fail-closed） */
     private List<Issue> checkBatch(List<KbArticle> batch) {
-        try {
-            ObjectNode req = objectMapper.createObjectNode();
-            req.put("task", "style_check_batch");
-            ArrayNode items = req.putArray("items");
-            for (int i = 0; i < batch.size(); i++) {
-                KbArticle article = batch.get(i);
-                ObjectNode item = items.addObject();
-                item.put("index", i);
-                item.put("question", article.question());
-                item.put("answer", article.answer());
-            }
-            JsonNode resp = objectMapper.readTree(llmClient.ask(req.toString()));
-            Map<Integer, JsonNode> resultByIndex = new HashMap<>();
-            resp.path("results").forEach(r -> resultByIndex.put(r.path("index").asInt(-1), r));
-
-            List<Issue> issues = new ArrayList<>();
-            for (int i = 0; i < batch.size(); i++) {
-                JsonNode result = resultByIndex.get(i);
-                if (result != null && result.path("hasIssue").asBoolean(false)) {
-                    KbArticle article = batch.get(i);
-                    String reason = result.path("reason").asString("表述不专业");
-                    issues.add(Issue.of(article.id(), article.question(), IssueType.STYLE,
-                            "【表述问题】" + reason,
-                            "答案原文：\"" + article.answer() + "\"", null));
-                }
-            }
-            return issues;
-        } catch (Exception e) {
-            log.warn("风格检测 LLM 调用异常，跳过本批 {} 条：{}", batch.size(), e.getMessage());
-            return List.of();
+        ObjectNode req = objectMapper.createObjectNode();
+        req.put("task", "style_check_batch");
+        ArrayNode items = req.putArray("items");
+        for (int i = 0; i < batch.size(); i++) {
+            KbArticle article = batch.get(i);
+            ObjectNode item = items.addObject();
+            item.put("index", i);
+            item.put("question", article.question());
+            item.put("answer", article.answer());
         }
+        return DegradationSupport.ask(objectMapper, () -> llmClient.ask(req.toString()),
+                        "风格检测（本批 " + batch.size() + " 条）")
+                .map(resp -> {
+                    Map<Integer, JsonNode> resultByIndex = new HashMap<>();
+                    resp.path("results").forEach(r -> resultByIndex.put(r.path("index").asInt(-1), r));
+                    List<Issue> issues = new ArrayList<>();
+                    for (int i = 0; i < batch.size(); i++) {
+                        JsonNode result = resultByIndex.get(i);
+                        if (result != null && result.path("hasIssue").asBoolean(false)) {
+                            KbArticle article = batch.get(i);
+                            String reason = result.path("reason").asString("表述不专业");
+                            issues.add(Issue.of(article.id(), article.question(), IssueType.STYLE,
+                                    "【表述问题】" + reason,
+                                    "答案原文：\"" + article.answer() + "\"", null));
+                        }
+                    }
+                    return issues;
+                })
+                .orElse(List.of());
     }
 
     @Override

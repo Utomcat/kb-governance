@@ -46,6 +46,9 @@ kb:
     # 批量合并：风格/覆盖检测每批合并的条目数（40 条 → 4 次调用）
     style-batch-size: 10
     coverage-batch-size: 5
+    # 重试策略（RetrySupport 统一管理）：失败最大重试次数 + 基础退避时长（按次数线性递增）
+    retry-times: 3
+    retry-delay-ms: 1000
   similarity:
     question-threshold: 0.6   # 问题相似度阈值（疑似重复）
     answer-threshold: 0.45    # 答案相似度阈值

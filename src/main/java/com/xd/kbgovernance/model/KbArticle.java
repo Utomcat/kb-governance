@@ -22,4 +22,9 @@ public record KbArticle(
     public boolean answerBlank() {
         return answer == null || answer.isBlank();
     }
+
+    /** 答案文本，null 时返回空串（避免各处重复判空） */
+    public String answerOrEmpty() {
+        return answer == null ? "" : answer;
+    }
 }

@@ -1,6 +1,5 @@
 package com.xd.kbgovernance.detector;
 
-import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.node.ObjectNode;
 import com.xd.kbgovernance.config.KbProperties;
@@ -9,6 +8,7 @@ import com.xd.kbgovernance.model.BusinessRule;
 import com.xd.kbgovernance.model.Issue;
 import com.xd.kbgovernance.model.IssueType;
 import com.xd.kbgovernance.model.KbArticle;
+import com.xd.kbgovernance.util.DegradationSupport;
 import com.xd.kbgovernance.util.FactExtractor;
 import com.xd.kbgovernance.util.ParallelTasks;
 import lombok.RequiredArgsConstructor;
@@ -33,11 +33,11 @@ import java.util.Set;
 @Slf4j
 @Component
 @RequiredArgsConstructor
-public class ConflictDetector implements IssueDetector {
+public final class ConflictDetector implements IssueDetector {
 
     private final LlmClient llmClient;
     private final KbProperties properties;
-    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final ObjectMapper objectMapper;
 
     @Override
     public List<Issue> detect(List<KbArticle> articles, List<BusinessRule> rules) {
@@ -105,26 +105,25 @@ public class ConflictDetector implements IssueDetector {
 
     /** 调用 LLM 确认矛盾，返回矛盾点列表（空表示无矛盾） */
     private List<String> confirmByLlm(KbArticle a, KbArticle b) {
-        try {
-            ObjectNode req = objectMapper.createObjectNode();
-            req.put("task", "conflict_check");
-            req.put("q1", a.question());
-            req.put("a1", a.answer() == null ? "" : a.answer());
-            req.put("q2", b.question());
-            req.put("a2", b.answer() == null ? "" : b.answer());
-            JsonNode resp = objectMapper.readTree(llmClient.ask(req.toString()));
-            List<String> points = new ArrayList<>();
-            if (resp.path("conflict").asBoolean(false)) {
-                resp.path("points").forEach(p -> points.add(p.asString()));
-                if (points.isEmpty()) {
-                    points.add("答案事实说法不一致");
-                }
-            }
-            return points;
-        } catch (Exception e) {
-            log.warn("矛盾确认 LLM 调用异常，跳过 {} <-> {}：{}", a.id(), b.id(), e.getMessage());
-            return List.of();
-        }
+        ObjectNode req = objectMapper.createObjectNode();
+        req.put("task", "conflict_check");
+        req.put("q1", a.question());
+        req.put("a1", a.answerOrEmpty());
+        req.put("q2", b.question());
+        req.put("a2", b.answerOrEmpty());
+        return DegradationSupport.ask(objectMapper, () -> llmClient.ask(req.toString()),
+                        "矛盾确认 " + a.id() + " <-> " + b.id())
+                .map(resp -> {
+                    List<String> points = new ArrayList<>();
+                    if (resp.path("conflict").asBoolean(false)) {
+                        resp.path("points").forEach(p -> points.add(p.asString()));
+                        if (points.isEmpty()) {
+                            points.add("答案事实说法不一致");
+                        }
+                    }
+                    return points;
+                })
+                .orElse(List.of());
     }
 
     private String evidence(KbArticle self, KbArticle other) {

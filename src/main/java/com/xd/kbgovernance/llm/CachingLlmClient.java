@@ -17,14 +17,15 @@ import java.util.HexFormat;
  * 带 error 字段的失败响应不缓存，保证失败请求下次重试。
  */
 @Slf4j
-public class CachingLlmClient implements LlmClient {
+public final class CachingLlmClient implements LlmClient {
 
     private final LlmClient delegate;
     private final Cache<String, String> cache;
-    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final ObjectMapper objectMapper;
 
-    public CachingLlmClient(LlmClient delegate, long maxSize) {
+    public CachingLlmClient(LlmClient delegate, long maxSize, ObjectMapper objectMapper) {
         this.delegate = delegate;
+        this.objectMapper = objectMapper;
         this.cache = Caffeine.newBuilder()
                 .maximumSize(maxSize)
                 .build();
@@ -51,8 +52,18 @@ public class CachingLlmClient implements LlmClient {
         return response;
     }
 
-    /** 失败响应（含 error 字段或解析失败）不进入缓存 */
+    /**
+     * 失败响应（顶层含 error 字段或解析失败）不进入缓存。
+     * <p>先用 indexOf 快速短路：响应中未出现 "error" 字样则必然非错误响应，
+     * 避免对绝大多数成功响应做完整 JSON 解析。
+     */
     private boolean isErrorResponse(String response) {
+        if (response == null) {
+            return true;
+        }
+        if (response.indexOf("\"error\"") < 0) {
+            return false;
+        }
         try {
             return objectMapper.readTree(response).has("error");
         } catch (Exception e) {

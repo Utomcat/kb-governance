@@ -1,6 +1,5 @@
 package com.xd.kbgovernance.detector;
 
-import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.node.ArrayNode;
 import tools.jackson.databind.node.ObjectNode;
@@ -10,6 +9,7 @@ import com.xd.kbgovernance.model.BusinessRule;
 import com.xd.kbgovernance.model.Issue;
 import com.xd.kbgovernance.model.IssueType;
 import com.xd.kbgovernance.model.KbArticle;
+import com.xd.kbgovernance.util.DegradationSupport;
 import com.xd.kbgovernance.util.ParallelTasks;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -35,7 +35,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 @Slf4j
 @Component
 @RequiredArgsConstructor
-public class CoverageDetector implements IssueDetector {
+public final class CoverageDetector implements IssueDetector {
 
     /** 关键业务词表：用于从规则文本中提取覆盖判定词 */
     private static final List<String> KEY_TERMS = List.of(
@@ -46,12 +46,12 @@ public class CoverageDetector implements IssueDetector {
 
     private final LlmClient llmClient;
     private final KbProperties properties;
-    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final ObjectMapper objectMapper;
 
     @Override
     public List<Issue> detect(List<KbArticle> articles, List<BusinessRule> rules) {
         List<String> texts = articles.stream()
-                .map(a -> a.question() + " " + (a.answer() == null ? "" : a.answer()))
+                .map(a -> a.question() + " " + a.answerOrEmpty())
                 .toList();
 
         // 1. 提取每条规则的覆盖判定词，无判定词的规则跳过
@@ -99,42 +99,44 @@ public class CoverageDetector implements IssueDetector {
         return result;
     }
 
-    /** 单批覆盖判断：一次 LLM 调用判定批内全部规则，异常时整批按未覆盖处理 */
+    /** 单批覆盖判断：一次 LLM 调用判定批内全部规则；降级时按已覆盖处理（fail-closed，避免误报覆盖缺口） */
     private Map<BusinessRule, Boolean> checkBatch(List<BusinessRule> batch,
                                                   Map<BusinessRule, List<String>> termsByRule,
                                                   List<String> texts) {
-        Map<BusinessRule, Boolean> fallback = new LinkedHashMap<>();
-        try {
-            ObjectNode req = objectMapper.createObjectNode();
-            req.put("task", "coverage_check_batch");
-            ArrayNode ruleArr = req.putArray("rules");
-            for (int i = 0; i < batch.size(); i++) {
-                BusinessRule rule = batch.get(i);
-                ObjectNode item = ruleArr.addObject();
-                item.put("index", i);
-                item.put("rule", rule.fact());
-                ArrayNode termArr = item.putArray("terms");
-                termsByRule.get(rule).forEach(termArr::add);
-            }
-            ArrayNode textArr = req.putArray("texts");
-            texts.forEach(textArr::add);
-
-            JsonNode resp = objectMapper.readTree(llmClient.ask(req.toString()));
-            Map<BusinessRule, Boolean> covered = new LinkedHashMap<>();
-            // 默认 false，按 index 回填 LLM 判定结果
-            batch.forEach(rule -> covered.put(rule, false));
-            resp.path("results").forEach(r -> {
-                int index = r.path("index").asInt(-1);
-                if (index >= 0 && index < batch.size()) {
-                    covered.put(batch.get(index), r.path("covered").asBoolean(false));
-                }
-            });
-            return covered;
-        } catch (Exception e) {
-            log.warn("覆盖判断 LLM 调用异常，本批 {} 条规则按未覆盖处理：{}", batch.size(), e.getMessage());
-            batch.forEach(rule -> fallback.put(rule, false));
-            return fallback;
+        ObjectNode req = objectMapper.createObjectNode();
+        req.put("task", "coverage_check_batch");
+        ArrayNode ruleArr = req.putArray("rules");
+        for (int i = 0; i < batch.size(); i++) {
+            BusinessRule rule = batch.get(i);
+            ObjectNode item = ruleArr.addObject();
+            item.put("index", i);
+            item.put("rule", rule.fact());
+            ArrayNode termArr = item.putArray("terms");
+            termsByRule.get(rule).forEach(termArr::add);
         }
+        ArrayNode textArr = req.putArray("texts");
+        texts.forEach(textArr::add);
+
+        return DegradationSupport.ask(objectMapper, () -> llmClient.ask(req.toString()),
+                        "覆盖判断（本批 " + batch.size() + " 条规则）")
+                .map(resp -> {
+                    Map<BusinessRule, Boolean> covered = new LinkedHashMap<>();
+                    // 默认 false，按 index 回填 LLM 判定结果
+                    batch.forEach(rule -> covered.put(rule, false));
+                    resp.path("results").forEach(r -> {
+                        int index = r.path("index").asInt(-1);
+                        if (index >= 0 && index < batch.size()) {
+                            covered.put(batch.get(index), r.path("covered").asBoolean(false));
+                        }
+                    });
+                    return covered;
+                })
+                .orElseGet(() -> {
+                    // 降级：fail-closed 按已覆盖处理，避免 LLM 异常时误报覆盖缺口
+                    Map<BusinessRule, Boolean> covered = new LinkedHashMap<>();
+                    batch.forEach(rule -> covered.put(rule, true));
+                    return covered;
+                });
     }
 
     /** 从规则事实中提取覆盖判定词 */

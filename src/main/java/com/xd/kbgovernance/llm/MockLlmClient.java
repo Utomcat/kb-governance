@@ -16,11 +16,21 @@ import java.util.Map;
  * 保证无网络环境下完整跑通全流程，且结果可复现，用于演示与单元测试。
  */
 @SuppressWarnings("unused")
-public class MockLlmClient implements LlmClient {
+public final class MockLlmClient implements LlmClient {
 
     private static final List<String> STYLE_MARKERS = List.of("哦", "哈", "亲", "嘛", "不管理", "不归我们管");
 
-    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final ObjectMapper objectMapper;
+
+    /** 供单元测试使用，自建 ObjectMapper */
+    public MockLlmClient() {
+        this(new ObjectMapper());
+    }
+
+    /** 生产环境由 LlmConfig 注入共享 ObjectMapper */
+    public MockLlmClient(ObjectMapper objectMapper) {
+        this.objectMapper = objectMapper;
+    }
 
     @Override
     public String mode() {
