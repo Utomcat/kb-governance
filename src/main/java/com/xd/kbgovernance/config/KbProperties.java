@@ -24,8 +24,24 @@ public class KbProperties {
 
     @Data
     public static class Llm {
-        /** mock / openai（openai 模式下连接参数由 spring.ai.openai.* 配置） */
+        /** mock / openai（openai 模式下连接参数由下方 baseUrl/apiKey/model 配置） */
         private String mode = "mock";
+        /** OpenAI 兼容接口地址（openai 模式） */
+        private String baseUrl = "https://ws-pc6kgqkr5hhtgyvu.cn-beijing.maas.aliyuncs.com/compatible-mode/v1";
+        /** API Key（openai 模式，建议用环境变量 DASHSCOPE_OPENAI_API_KEY 注入） */
+        private String apiKey = "";
+        /** 模型名（openai 模式，建议用环境变量 MODEL_NAME 覆盖） */
+        private String model = "qwen-max";
+        /** LLM 调用最大并发数（虚拟线程 + Semaphore 限流） */
+        private int concurrency = 6;
+        /** 是否启用 LLM 响应缓存（Caffeine） */
+        private boolean cacheEnabled = true;
+        /** LLM 响应缓存最大条数 */
+        private long cacheMaxSize = 1000;
+        /** 风格检测批量大小（每批合并的条目数） */
+        private int styleBatchSize = 10;
+        /** 覆盖检测批量大小（每批合并的规则数） */
+        private int coverageBatchSize = 5;
     }
 
     @Data

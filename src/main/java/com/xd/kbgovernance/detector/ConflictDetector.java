@@ -3,12 +3,14 @@ package com.xd.kbgovernance.detector;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.node.ObjectNode;
+import com.xd.kbgovernance.config.KbProperties;
 import com.xd.kbgovernance.llm.LlmClient;
 import com.xd.kbgovernance.model.BusinessRule;
 import com.xd.kbgovernance.model.Issue;
 import com.xd.kbgovernance.model.IssueType;
 import com.xd.kbgovernance.model.KbArticle;
 import com.xd.kbgovernance.util.FactExtractor;
+import com.xd.kbgovernance.util.ParallelTasks;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -25,7 +27,7 @@ import java.util.Set;
  * <ol>
  *   <li>对每个条目抽取结构化事实声明（claims）</li>
  *   <li>按声明维度分组，同维度说法不同的条目对组成候选矛盾对</li>
- *   <li>交给 LLM（mock 或 real）确认矛盾并给出矛盾点</li>
+ *   <li>交给 LLM（mock 或 real）确认矛盾并给出矛盾点，候选对间通过虚拟线程并行执行</li>
  * </ol>
  */
 @Slf4j
@@ -34,6 +36,7 @@ import java.util.Set;
 public class ConflictDetector implements IssueDetector {
 
     private final LlmClient llmClient;
+    private final KbProperties properties;
     private final ObjectMapper objectMapper = new ObjectMapper();
 
     @Override
@@ -68,34 +71,36 @@ public class ConflictDetector implements IssueDetector {
             }
         }
 
-        // 3. LLM 确认矛盾并生成 Issue
+        // 3. LLM 并行确认矛盾并生成 Issue
         Map<String, KbArticle> byId = new LinkedHashMap<>();
         articles.forEach(a -> byId.put(a.id(), a));
+        List<String> pairList = candidatePairs.stream().sorted().toList();
+        int concurrency = properties.getLlm().getConcurrency();
+        List<List<Issue>> pairIssues = ParallelTasks.map(
+                pairList, pair -> confirmAndReport(pair, byId), concurrency);
         List<Issue> issues = new ArrayList<>();
-        Set<String> emitted = new HashSet<>();
-        for (String pair : candidatePairs) {
-            String[] ids = pair.split("\\|");
-            KbArticle a = byId.get(ids[0]);
-            KbArticle b = byId.get(ids[1]);
-            List<String> points = confirmByLlm(a, b);
-            if (points.isEmpty()) {
-                continue;
-            }
-            String pointsText = String.join("；", points);
-            // 双方各报一条 Issue
-            if (emitted.add(a.id() + "->" + b.id())) {
-                issues.add(Issue.of(a.id(), a.question(), IssueType.CONFLICT,
+        pairIssues.forEach(issues::addAll);
+        return issues;
+    }
+
+    /** 单个候选对：LLM 确认矛盾，双方各报一条 Issue（无矛盾返回空列表） */
+    private List<Issue> confirmAndReport(String pair, Map<String, KbArticle> byId) {
+        String[] ids = pair.split("\\|");
+        KbArticle a = byId.get(ids[0]);
+        KbArticle b = byId.get(ids[1]);
+        List<String> points = confirmByLlm(a, b);
+        if (points.isEmpty()) {
+            return List.of();
+        }
+        String pointsText = String.join("；", points);
+        log.debug("发现矛盾对：{} <-> {}", a.id(), b.id());
+        return List.of(
+                Issue.of(a.id(), a.question(), IssueType.CONFLICT,
                         String.format("【与 %s 矛盾】%s", b.id(), pointsText),
-                        evidence(a, b), b.id()));
-            }
-            if (emitted.add(b.id() + "->" + a.id())) {
-                issues.add(Issue.of(b.id(), b.question(), IssueType.CONFLICT,
+                        evidence(a, b), b.id()),
+                Issue.of(b.id(), b.question(), IssueType.CONFLICT,
                         String.format("【与 %s 矛盾】%s", a.id(), pointsText),
                         evidence(b, a), a.id()));
-            }
-            log.debug("发现矛盾对：{} <-> {}", a.id(), b.id());
-        }
-        return issues;
     }
 
     /** 调用 LLM 确认矛盾，返回矛盾点列表（空表示无矛盾） */

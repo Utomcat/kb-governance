@@ -1,7 +1,7 @@
 {
   "llmMode" : "openai",
   "totalArticles" : 40,
-  "problemArticleCount" : 16,
+  "problemArticleCount" : 14,
   "findings" : [ {
     "issue" : {
       "articleId" : "KB001",
@@ -19,21 +19,6 @@
     }
   }, {
     "issue" : {
-      "articleId" : "KB001",
-      "question" : "退货政策是什么？",
-      "type" : "CONFLICT",
-      "description" : "【与 KB002 矛盾】答案事实说法不一致",
-      "evidence" : "本条 KB001 答案：\"我们支持7天无理由退货，质量问题30天内可退换。非质量问题退货运费由买家承担。\"；对照条目 KB002（\"退货运费谁出？\"）答案：\"所有退货的运费都由商家承担，您不需要支付任何费用。\"",
-      "priority" : "P0",
-      "relatedArticleId" : "KB002"
-    },
-    "recommendation" : {
-      "action" : "修改",
-      "detail" : "建议以 KB002（更新时间 2023-08-20）为基准统一说法，修改本条中的矛盾表述",
-      "suggestedAnswer" : "所有退货的运费都由商家承担，您不需要支付任何费用。"
-    }
-  }, {
-    "issue" : {
       "articleId" : "KB002",
       "question" : "退货运费谁出？",
       "type" : "OUTDATED",
@@ -46,21 +31,6 @@
       "action" : "修改",
       "detail" : "按当前业务规则改写答案，改写后需与规则原文逐条核对",
       "suggestedAnswer" : "普通商品：7 天无理由退货；质量问题：30 天内可退换；非质量问题退货运费：买家承担；质量问题退货运费：商家承担。"
-    }
-  }, {
-    "issue" : {
-      "articleId" : "KB002",
-      "question" : "退货运费谁出？",
-      "type" : "CONFLICT",
-      "description" : "【与 KB001 矛盾】答案事实说法不一致",
-      "evidence" : "本条 KB002 答案：\"所有退货的运费都由商家承担，您不需要支付任何费用。\"；对照条目 KB001（\"退货政策是什么？\"）答案：\"我们支持7天无理由退货，质量问题30天内可退换。非质量问题退货运费由买家承担。\"",
-      "priority" : "P0",
-      "relatedArticleId" : "KB001"
-    },
-    "recommendation" : {
-      "action" : "修改",
-      "detail" : "本条更新时间较新（2023-08-20），建议以本条为基准；请同步修正 KB001 中的矛盾说法",
-      "suggestedAnswer" : "所有退货的运费都由商家承担，您不需要支付任何费用。"
     }
   }, {
     "issue" : {
@@ -94,36 +64,6 @@
     }
   }, {
     "issue" : {
-      "articleId" : "KB005",
-      "question" : "多久能发货？",
-      "type" : "CONFLICT",
-      "description" : "【与 KB020 矛盾】答案事实说法不一致",
-      "evidence" : "本条 KB005 答案：\"下单后48小时内发货，使用顺丰快递，大部分地区2-3天到货。\"；对照条目 KB020（\"付款后多久能发货？\"）答案：\"一般24小时内发货，大促期间可能延长至48小时。\"",
-      "priority" : "P0",
-      "relatedArticleId" : "KB020"
-    },
-    "recommendation" : {
-      "action" : "修改",
-      "detail" : "建议以 KB020（更新时间 2024-02-01）为基准统一说法，修改本条中的矛盾表述",
-      "suggestedAnswer" : "一般24小时内发货，大促期间可能延长至48小时。"
-    }
-  }, {
-    "issue" : {
-      "articleId" : "KB005",
-      "question" : "多久能发货？",
-      "type" : "CONFLICT",
-      "description" : "【与 KB007 矛盾】答案事实说法不一致",
-      "evidence" : "本条 KB005 答案：\"下单后48小时内发货，使用顺丰快递，大部分地区2-3天到货。\"；对照条目 KB007（\"快递一般几天到？\"）答案：\"一般3-5天到货，偏远地区可能需要7天。\"",
-      "priority" : "P0",
-      "relatedArticleId" : "KB007"
-    },
-    "recommendation" : {
-      "action" : "修改",
-      "detail" : "建议以 KB007（更新时间 2023-09-01）为基准统一说法，修改本条中的矛盾表述",
-      "suggestedAnswer" : "一般3-5天到货，偏远地区可能需要7天。"
-    }
-  }, {
-    "issue" : {
       "articleId" : "KB006",
       "question" : "用的什么快递？",
       "type" : "OUTDATED",
@@ -136,21 +76,6 @@
       "action" : "修改",
       "detail" : "按当前业务规则改写答案，改写后需与规则原文逐条核对",
       "suggestedAnswer" : "发货时间：下单后 24 小时内（预售商品除外）；合作快递：中通、韵达、圆通（系统自动分配）；到货时间：一般 3-5 天。"
-    }
-  }, {
-    "issue" : {
-      "articleId" : "KB007",
-      "question" : "快递一般几天到？",
-      "type" : "CONFLICT",
-      "description" : "【与 KB005 矛盾】答案事实说法不一致",
-      "evidence" : "本条 KB007 答案：\"一般3-5天到货，偏远地区可能需要7天。\"；对照条目 KB005（\"多久能发货？\"）答案：\"下单后48小时内发货，使用顺丰快递，大部分地区2-3天到货。\"",
-      "priority" : "P0",
-      "relatedArticleId" : "KB005"
-    },
-    "recommendation" : {
-      "action" : "修改",
-      "detail" : "本条更新时间较新（2023-09-01），建议以本条为基准；请同步修正 KB005 中的矛盾说法",
-      "suggestedAnswer" : "一般3-5天到货，偏远地区可能需要7天。"
     }
   }, {
     "issue" : {
@@ -256,21 +181,6 @@
       "action" : "修改",
       "detail" : "按当前业务规则改写答案，改写后需与规则原文逐条核对",
       "suggestedAnswer" : "在线客服：9:00-22:00；电话客服：9:00-18:00；邮件客服：24 小时内回复。"
-    }
-  }, {
-    "issue" : {
-      "articleId" : "KB020",
-      "question" : "付款后多久能发货？",
-      "type" : "CONFLICT",
-      "description" : "【与 KB005 矛盾】答案事实说法不一致",
-      "evidence" : "本条 KB020 答案：\"一般24小时内发货，大促期间可能延长至48小时。\"；对照条目 KB005（\"多久能发货？\"）答案：\"下单后48小时内发货，使用顺丰快递，大部分地区2-3天到货。\"",
-      "priority" : "P0",
-      "relatedArticleId" : "KB005"
-    },
-    "recommendation" : {
-      "action" : "修改",
-      "detail" : "本条更新时间较新（2024-02-01），建议以本条为基准；请同步修正 KB005 中的矛盾说法",
-      "suggestedAnswer" : "一般24小时内发货，大促期间可能延长至48小时。"
     }
   }, {
     "issue" : {

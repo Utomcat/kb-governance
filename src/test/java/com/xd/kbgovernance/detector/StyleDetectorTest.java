@@ -1,5 +1,6 @@
 package com.xd.kbgovernance.detector;
 
+import com.xd.kbgovernance.config.KbProperties;
 import com.xd.kbgovernance.llm.MockLlmClient;
 import com.xd.kbgovernance.model.Issue;
 import com.xd.kbgovernance.model.IssueType;
@@ -13,7 +14,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class StyleDetectorTest {
 
-    private final StyleDetector detector = new StyleDetector(new MockLlmClient());
+    private final StyleDetector detector = new StyleDetector(new MockLlmClient(), new KbProperties());
 
     @Test
     void flagsColloquialAnswer() {

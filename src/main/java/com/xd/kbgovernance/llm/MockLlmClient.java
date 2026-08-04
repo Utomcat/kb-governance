@@ -37,6 +37,8 @@ public class MockLlmClient implements LlmClient {
                 case "outdated_check" -> outdatedCheck(req);
                 case "coverage_check" -> coverageCheck(req);
                 case "style_check" -> styleCheck(req);
+                case "coverage_check_batch" -> coverageCheckBatch(req);
+                case "style_check_batch" -> styleCheckBatch(req);
                 default -> error("未知任务类型: " + task);
             };
         } catch (Exception e) {
@@ -87,8 +89,12 @@ public class MockLlmClient implements LlmClient {
 
     /** 覆盖判断：任一判定词出现在任一条目文本中即视为已覆盖 */
     private String coverageCheck(JsonNode req) {
+        return coverageCheckWithTexts(req, req.path("texts"));
+    }
+
+    /** 覆盖判断核心逻辑（texts 单独传入，便于批量复用） */
+    private String coverageCheckWithTexts(JsonNode req, JsonNode texts) {
         JsonNode terms = req.path("terms");
-        JsonNode texts = req.path("texts");
         boolean covered = false;
         String matched = "";
         outer:
@@ -124,6 +130,39 @@ public class MockLlmClient implements LlmClient {
         }
         resp.put("hasIssue", false);
         resp.put("reason", "");
+        return resp.toString();
+    }
+
+    /** 批量覆盖判断：逐条规则复用单条判定逻辑，按 index 返回结果 */
+    private String coverageCheckBatch(JsonNode req) {
+        JsonNode texts = req.path("texts");
+        ObjectNode resp = objectMapper.createObjectNode();
+        ArrayNode results = resp.putArray("results");
+        for (JsonNode ruleItem : req.path("rules")) {
+            ObjectNode single = objectMapper.createObjectNode();
+            single.put("rule", ruleItem.path("rule").asString());
+            single.set("terms", ruleItem.path("terms"));
+            JsonNode singleResp = objectMapper.readTree(coverageCheckWithTexts(single, texts));
+            ObjectNode result = results.addObject();
+            result.put("index", ruleItem.path("index").asInt(-1));
+            result.put("covered", singleResp.path("covered").asBoolean(false));
+        }
+        return resp.toString();
+    }
+
+    /** 批量风格判断：逐条复用单条判定逻辑，按 index 返回结果 */
+    private String styleCheckBatch(JsonNode req) {
+        ObjectNode resp = objectMapper.createObjectNode();
+        ArrayNode results = resp.putArray("results");
+        for (JsonNode item : req.path("items")) {
+            ObjectNode single = objectMapper.createObjectNode();
+            single.put("answer", item.path("answer").asString());
+            JsonNode singleResp = objectMapper.readTree(styleCheck(single));
+            ObjectNode result = results.addObject();
+            result.put("index", item.path("index").asInt(-1));
+            result.put("hasIssue", singleResp.path("hasIssue").asBoolean(false));
+            result.put("reason", singleResp.path("reason").asString(""));
+        }
         return resp.toString();
     }
 
