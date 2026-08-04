@@ -4,6 +4,7 @@ import com.xd.kbgovernance.model.Issue;
 import com.xd.kbgovernance.model.IssueType;
 import com.xd.kbgovernance.model.Priority;
 import com.xd.kbgovernance.model.Recommendation;
+import lombok.Builder;
 
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -12,11 +13,13 @@ import java.util.Map;
 /**
  * 治理报告数据模型：汇总统计 + 明细。
  */
+@Builder
 public record ReportModel(int totalArticles, List<Finding> findings, String llmMode) {
 
     /**
      * 问题条目 + 对应治理建议
      */
+    @Builder
     public record Finding(Issue issue, Recommendation recommendation) {
     }
 

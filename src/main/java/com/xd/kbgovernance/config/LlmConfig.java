@@ -17,6 +17,7 @@ import tools.jackson.databind.ObjectMapper;
  */
 @Configuration
 @EnableConfigurationProperties(KbProperties.class)
+@SuppressWarnings("SpringJavaInjectionPointsAutowiringInspection")
 public class LlmConfig {
 
     /** 供检测器/Runner 使用的 tools.jackson ObjectMapper */
@@ -33,7 +34,7 @@ public class LlmConfig {
 
     @Bean
     @ConditionalOnProperty(prefix = "kb.llm", name = "mode", havingValue = "openai")
-    public LlmClient springAiLlmClient(OpenAiChatModel chatModel) {
-        return new SpringAiLlmClient(chatModel);
+    public LlmClient springAiLlmClient(ChatModel chatMode) {
+        return new SpringAiLlmClient(chatMode);
     }
 }

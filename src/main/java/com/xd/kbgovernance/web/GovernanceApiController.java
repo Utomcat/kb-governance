@@ -3,9 +3,10 @@ package com.xd.kbgovernance.web;
 import com.xd.kbgovernance.persistence.IssueRecordRepository;
 import com.xd.kbgovernance.persistence.ReportRecordRepository;
 import com.xd.kbgovernance.persistence.ScanRecordRepository;
-import com.xd.kbgovernance.persistence.entity.IssueRecord;
-import com.xd.kbgovernance.persistence.entity.ReportRecord;
-import com.xd.kbgovernance.persistence.entity.ScanRecord;
+import com.xd.kbgovernance.web.dto.IssueRecordDto;
+import com.xd.kbgovernance.web.dto.ScanRecordDto;
+import com.xd.kbgovernance.web.mapper.GovernanceApiMapper;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -30,41 +31,35 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/api/scans")
+@RequiredArgsConstructor
 public class GovernanceApiController {
 
     private final ScanRecordRepository scanRepository;
     private final IssueRecordRepository issueRepository;
     private final ReportRecordRepository reportRepository;
-
-    public GovernanceApiController(ScanRecordRepository scanRepository,
-                                   IssueRecordRepository issueRepository,
-                                   ReportRecordRepository reportRepository) {
-        this.scanRepository = scanRepository;
-        this.issueRepository = issueRepository;
-        this.reportRepository = reportRepository;
-    }
+    private final GovernanceApiMapper apiMapper;
 
     /** 扫描记录列表（含统计信息） */
     @GetMapping
-    public List<ScanRecord> listScans() {
-        return scanRepository.findAll();
+    public List<ScanRecordDto> listScans() {
+        return apiMapper.toScanDtoList(scanRepository.findAll());
     }
 
     /** 单次扫描记录详情 */
     @GetMapping("/{scanId}")
-    public ResponseEntity<ScanRecord> getScan(@PathVariable Long scanId) {
+    public ResponseEntity<ScanRecordDto> getScan(@PathVariable Long scanId) {
         return scanRepository.findById(scanId)
-                .map(ResponseEntity::ok)
+                .map(r -> ResponseEntity.ok(apiMapper.toScanDto(r)))
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     /** 单次扫描的问题明细（JSON 在线查看） */
     @GetMapping("/{scanId}/issue-list")
-    public ResponseEntity<List<IssueRecord>> getIssueList(@PathVariable Long scanId) {
+    public ResponseEntity<List<IssueRecordDto>> getIssueList(@PathVariable Long scanId) {
         if (scanRepository.findById(scanId).isEmpty()) {
             return ResponseEntity.notFound().build();
         }
-        return ResponseEntity.ok(issueRepository.findByScanIdOrderByIdAsc(scanId));
+        return ResponseEntity.ok(apiMapper.toIssueDtoList(issueRepository.findByScanIdOrderByIdAsc(scanId)));
     }
 
     /** 下载治理报告（Markdown 附件） */

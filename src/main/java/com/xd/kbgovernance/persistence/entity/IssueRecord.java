@@ -7,10 +7,22 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Index;
 import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
 
 /**
  * 问题条目记录：某次扫描检出的单个问题及其治理建议。
  */
+@Getter
+@Setter
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+@ToString
 @Entity
 @Table(name = "issue_record", indexes = {
         @Index(name = "idx_issue_scan_id", columnList = "scan_id"),
@@ -60,100 +72,4 @@ public class IssueRecord {
 
     @Column(name = "suggested_answer", columnDefinition = "text")
     private String suggestedAnswer;
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public Long getScanId() {
-        return scanId;
-    }
-
-    public void setScanId(Long scanId) {
-        this.scanId = scanId;
-    }
-
-    public String getArticleId() {
-        return articleId;
-    }
-
-    public void setArticleId(String articleId) {
-        this.articleId = articleId;
-    }
-
-    public String getQuestion() {
-        return question;
-    }
-
-    public void setQuestion(String question) {
-        this.question = question;
-    }
-
-    public String getIssueType() {
-        return issueType;
-    }
-
-    public void setIssueType(String issueType) {
-        this.issueType = issueType;
-    }
-
-    public String getPriority() {
-        return priority;
-    }
-
-    public void setPriority(String priority) {
-        this.priority = priority;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-    public String getEvidence() {
-        return evidence;
-    }
-
-    public void setEvidence(String evidence) {
-        this.evidence = evidence;
-    }
-
-    public String getRelatedArticleId() {
-        return relatedArticleId;
-    }
-
-    public void setRelatedArticleId(String relatedArticleId) {
-        this.relatedArticleId = relatedArticleId;
-    }
-
-    public String getRecommendationAction() {
-        return recommendationAction;
-    }
-
-    public void setRecommendationAction(String recommendationAction) {
-        this.recommendationAction = recommendationAction;
-    }
-
-    public String getRecommendationDetail() {
-        return recommendationDetail;
-    }
-
-    public void setRecommendationDetail(String recommendationDetail) {
-        this.recommendationDetail = recommendationDetail;
-    }
-
-    public String getSuggestedAnswer() {
-        return suggestedAnswer;
-    }
-
-    public void setSuggestedAnswer(String suggestedAnswer) {
-        this.suggestedAnswer = suggestedAnswer;
-    }
 }

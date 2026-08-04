@@ -6,12 +6,24 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
 
 import java.time.LocalDateTime;
 
 /**
  * 扫描记录：一次治理扫描的执行信息与统计汇总。
  */
+@Getter
+@Setter
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+@ToString
 @Entity
 @Table(name = "scan_record")
 public class ScanRecord {
@@ -24,7 +36,7 @@ public class ScanRecord {
     @Column(name = "scan_time", nullable = false)
     private LocalDateTime scanTime;
 
-    /** LLM 模式：mock / real */
+    /** LLM 模式：mock / openai */
     @Column(name = "llm_mode", nullable = false, length = 16)
     private String llmMode;
 
@@ -63,132 +75,4 @@ public class ScanRecord {
     private long p1Count;
     @Column(name = "p2_count")
     private long p2Count;
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public LocalDateTime getScanTime() {
-        return scanTime;
-    }
-
-    public void setScanTime(LocalDateTime scanTime) {
-        this.scanTime = scanTime;
-    }
-
-    public String getLlmMode() {
-        return llmMode;
-    }
-
-    public void setLlmMode(String llmMode) {
-        this.llmMode = llmMode;
-    }
-
-    public Long getDurationMs() {
-        return durationMs;
-    }
-
-    public void setDurationMs(Long durationMs) {
-        this.durationMs = durationMs;
-    }
-
-    public int getTotalArticles() {
-        return totalArticles;
-    }
-
-    public void setTotalArticles(int totalArticles) {
-        this.totalArticles = totalArticles;
-    }
-
-    public long getProblemArticleCount() {
-        return problemArticleCount;
-    }
-
-    public void setProblemArticleCount(long problemArticleCount) {
-        this.problemArticleCount = problemArticleCount;
-    }
-
-    public int getIssueCount() {
-        return issueCount;
-    }
-
-    public void setIssueCount(int issueCount) {
-        this.issueCount = issueCount;
-    }
-
-    public long getOutdatedCount() {
-        return outdatedCount;
-    }
-
-    public void setOutdatedCount(long outdatedCount) {
-        this.outdatedCount = outdatedCount;
-    }
-
-    public long getConflictCount() {
-        return conflictCount;
-    }
-
-    public void setConflictCount(long conflictCount) {
-        this.conflictCount = conflictCount;
-    }
-
-    public long getIncompleteCount() {
-        return incompleteCount;
-    }
-
-    public void setIncompleteCount(long incompleteCount) {
-        this.incompleteCount = incompleteCount;
-    }
-
-    public long getDuplicateCount() {
-        return duplicateCount;
-    }
-
-    public void setDuplicateCount(long duplicateCount) {
-        this.duplicateCount = duplicateCount;
-    }
-
-    public long getStyleCount() {
-        return styleCount;
-    }
-
-    public void setStyleCount(long styleCount) {
-        this.styleCount = styleCount;
-    }
-
-    public long getCoverageGapCount() {
-        return coverageGapCount;
-    }
-
-    public void setCoverageGapCount(long coverageGapCount) {
-        this.coverageGapCount = coverageGapCount;
-    }
-
-    public long getP0Count() {
-        return p0Count;
-    }
-
-    public void setP0Count(long p0Count) {
-        this.p0Count = p0Count;
-    }
-
-    public long getP1Count() {
-        return p1Count;
-    }
-
-    public void setP1Count(long p1Count) {
-        this.p1Count = p1Count;
-    }
-
-    public long getP2Count() {
-        return p2Count;
-    }
-
-    public void setP2Count(long p2Count) {
-        this.p2Count = p2Count;
-    }
 }

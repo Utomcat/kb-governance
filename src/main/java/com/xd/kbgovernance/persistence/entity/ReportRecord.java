@@ -8,12 +8,22 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Index;
 import jakarta.persistence.Lob;
 import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.LocalDateTime;
 
 /**
  * 报告记录：某次扫描生成的治理报告（Markdown）与问题条目清单（JSON）全文。
  */
+@Getter
+@Setter
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 @Entity
 @Table(name = "report_record", indexes = {
         @Index(name = "idx_report_scan_id", columnList = "scan_id")
@@ -40,44 +50,4 @@ public class ReportRecord {
     @Lob
     @Column(name = "issues_json", columnDefinition = "longtext")
     private String issuesJson;
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public Long getScanId() {
-        return scanId;
-    }
-
-    public void setScanId(Long scanId) {
-        this.scanId = scanId;
-    }
-
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
-    }
-
-    public void setCreatedAt(LocalDateTime createdAt) {
-        this.createdAt = createdAt;
-    }
-
-    public String getReportMarkdown() {
-        return reportMarkdown;
-    }
-
-    public void setReportMarkdown(String reportMarkdown) {
-        this.reportMarkdown = reportMarkdown;
-    }
-
-    public String getIssuesJson() {
-        return issuesJson;
-    }
-
-    public void setIssuesJson(String issuesJson) {
-        this.issuesJson = issuesJson;
-    }
 }

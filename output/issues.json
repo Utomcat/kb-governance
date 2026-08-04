@@ -1,13 +1,13 @@
 {
-  "llmMode" : "openai",
+  "llmMode" : "mock",
   "totalArticles" : 40,
-  "problemArticleCount" : 16,
+  "problemArticleCount" : 17,
   "findings" : [ {
     "issue" : {
       "articleId" : "KB001",
       "question" : "退货政策是什么？",
       "type" : "CONFLICT",
-      "description" : "【与 KB039 矛盾】答案事实说法不一致",
+      "description" : "【与 KB039 矛盾】无理由退货天数：7天 vs 30天；退货运费承担方：非质量问题退货运费买家承担 vs 所有退货运费商家承担",
       "evidence" : "本条 KB001 答案：\"我们支持7天无理由退货，质量问题30天内可退换。非质量问题退货运费由买家承担。\"；对照条目 KB039（\"退货政策是什么？\"）答案：\"支持30天无理由退货，所有退货运费商家承担。\"",
       "priority" : "P0",
       "relatedArticleId" : "KB039"
@@ -22,7 +22,7 @@
       "articleId" : "KB001",
       "question" : "退货政策是什么？",
       "type" : "CONFLICT",
-      "description" : "【与 KB002 矛盾】答案事实说法不一致",
+      "description" : "【与 KB002 矛盾】退货运费承担方：非质量问题退货运费买家承担 vs 所有退货运费商家承担",
       "evidence" : "本条 KB001 答案：\"我们支持7天无理由退货，质量问题30天内可退换。非质量问题退货运费由买家承担。\"；对照条目 KB002（\"退货运费谁出？\"）答案：\"所有退货的运费都由商家承担，您不需要支付任何费用。\"",
       "priority" : "P0",
       "relatedArticleId" : "KB002"
@@ -52,7 +52,7 @@
       "articleId" : "KB002",
       "question" : "退货运费谁出？",
       "type" : "CONFLICT",
-      "description" : "【与 KB001 矛盾】答案事实说法不一致",
+      "description" : "【与 KB001 矛盾】退货运费承担方：非质量问题退货运费买家承担 vs 所有退货运费商家承担",
       "evidence" : "本条 KB002 答案：\"所有退货的运费都由商家承担，您不需要支付任何费用。\"；对照条目 KB001（\"退货政策是什么？\"）答案：\"我们支持7天无理由退货，质量问题30天内可退换。非质量问题退货运费由买家承担。\"",
       "priority" : "P0",
       "relatedArticleId" : "KB001"
@@ -97,7 +97,7 @@
       "articleId" : "KB005",
       "question" : "多久能发货？",
       "type" : "CONFLICT",
-      "description" : "【与 KB020 矛盾】答案事实说法不一致",
+      "description" : "【与 KB020 矛盾】发货时效：48小时内发货 vs 24小时内发货",
       "evidence" : "本条 KB005 答案：\"下单后48小时内发货，使用顺丰快递，大部分地区2-3天到货。\"；对照条目 KB020（\"付款后多久能发货？\"）答案：\"一般24小时内发货，大促期间可能延长至48小时。\"",
       "priority" : "P0",
       "relatedArticleId" : "KB020"
@@ -112,7 +112,7 @@
       "articleId" : "KB005",
       "question" : "多久能发货？",
       "type" : "CONFLICT",
-      "description" : "【与 KB007 矛盾】答案事实说法不一致",
+      "description" : "【与 KB007 矛盾】到货时效：2-3天到货 vs 3-5天到货",
       "evidence" : "本条 KB005 答案：\"下单后48小时内发货，使用顺丰快递，大部分地区2-3天到货。\"；对照条目 KB007（\"快递一般几天到？\"）答案：\"一般3-5天到货，偏远地区可能需要7天。\"",
       "priority" : "P0",
       "relatedArticleId" : "KB007"
@@ -142,7 +142,7 @@
       "articleId" : "KB007",
       "question" : "快递一般几天到？",
       "type" : "CONFLICT",
-      "description" : "【与 KB005 矛盾】答案事实说法不一致",
+      "description" : "【与 KB005 矛盾】到货时效：2-3天到货 vs 3-5天到货",
       "evidence" : "本条 KB007 答案：\"一般3-5天到货，偏远地区可能需要7天。\"；对照条目 KB005（\"多久能发货？\"）答案：\"下单后48小时内发货，使用顺丰快递，大部分地区2-3天到货。\"",
       "priority" : "P0",
       "relatedArticleId" : "KB005"
@@ -262,7 +262,7 @@
       "articleId" : "KB020",
       "question" : "付款后多久能发货？",
       "type" : "CONFLICT",
-      "description" : "【与 KB005 矛盾】答案事实说法不一致",
+      "description" : "【与 KB005 矛盾】发货时效：48小时内发货 vs 24小时内发货",
       "evidence" : "本条 KB020 答案：\"一般24小时内发货，大促期间可能延长至48小时。\"；对照条目 KB005（\"多久能发货？\"）答案：\"下单后48小时内发货，使用顺丰快递，大部分地区2-3天到货。\"",
       "priority" : "P0",
       "relatedArticleId" : "KB005"
@@ -307,7 +307,7 @@
       "articleId" : "KB039",
       "question" : "退货政策是什么？",
       "type" : "CONFLICT",
-      "description" : "【与 KB001 矛盾】答案事实说法不一致",
+      "description" : "【与 KB001 矛盾】无理由退货天数：7天 vs 30天；退货运费承担方：非质量问题退货运费买家承担 vs 所有退货运费商家承担",
       "evidence" : "本条 KB039 答案：\"支持30天无理由退货，所有退货运费商家承担。\"；对照条目 KB001（\"退货政策是什么？\"）答案：\"我们支持7天无理由退货，质量问题30天内可退换。非质量问题退货运费由买家承担。\"",
       "priority" : "P0",
       "relatedArticleId" : "KB001"
@@ -316,6 +316,21 @@
       "action" : "修改",
       "detail" : "本条更新时间较新（2024-02-10），建议以本条为基准；请同步修正 KB001 中的矛盾说法",
       "suggestedAnswer" : "支持30天无理由退货，所有退货运费商家承担。"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "KB011",
+      "question" : "怎么申请发票？",
+      "type" : "DUPLICATE",
+      "description" : "【重复条目】与 KB010（\"可以开发票吗？\"）问题语义重复",
+      "evidence" : "问题相似度=0.11，答案相似度=0.47；KB010 答案：\"支持电子发票和纸质发票，下单时在备注中填写发票抬头和税号。\"；KB011 答案：\"下单时在备注中填写发票抬头和税号，我们会在发货时一起寄出纸质…\"",
+      "priority" : "P1",
+      "relatedArticleId" : "KB010"
+    },
+    "recommendation" : {
+      "action" : "合并",
+      "detail" : "本条内容更完整，建议保留本条，删除或重定向 KB010",
+      "suggestedAnswer" : "下单时在备注中填写发票抬头和税号，我们会在发货时一起寄出纸质发票。"
     }
   }, {
     "issue" : {
@@ -349,202 +364,37 @@
     }
   }, {
     "issue" : {
+      "articleId" : "KB039",
+      "question" : "退货政策是什么？",
+      "type" : "DUPLICATE",
+      "description" : "【重复条目】与 KB001（\"退货政策是什么？\"）问题语义重复",
+      "evidence" : "问题相似度=1.00，答案相似度=0.32；KB001 答案：\"我们支持7天无理由退货，质量问题30天内可退换。非质量问题退…\"；KB039 答案：\"支持30天无理由退货，所有退货运费商家承担。\"",
+      "priority" : "P1",
+      "relatedArticleId" : "KB001"
+    },
+    "recommendation" : {
+      "action" : "合并",
+      "detail" : "建议保留 KB001（内容更完整），删除本条或在检索中将本条重定向至 KB001",
+      "suggestedAnswer" : "我们支持7天无理由退货，质量问题30天内可退换。非质量问题退货运费由买家承担。"
+    }
+  }, {
+    "issue" : {
+      "articleId" : "KB031",
+      "question" : "忘记支付密码怎么办？",
+      "type" : "STYLE",
+      "description" : "【表述问题】答案含口语化/不专业措辞：\"哦\"",
+      "evidence" : "答案原文：\"这个我们不管理哦，建议您联系对应的支付平台（微信/支付宝）找回密码。\"",
+      "priority" : "P2",
+      "relatedArticleId" : null
+    },
+    "recommendation" : {
+      "action" : "修改",
+      "detail" : "使用专业、礼貌的客服书面语改写，去除口语化措辞，保持指引清晰",
+      "suggestedAnswer" : "支付密码由各支付平台管理，建议您联系对应支付平台（微信/支付宝/银行）的客服找回密码。"
+    }
+  }, {
+    "issue" : {
       "articleId" : "NEW-01",
-      "question" : "普通商品是怎么规定的？",
-      "type" : "COVERAGE_GAP",
-      "description" : "【覆盖缺口】业务规则 \"普通商品：7 天无理由退货\" 未被任何知识库条目覆盖",
-      "evidence" : "业务规则摘要：退货政策 - 普通商品：7 天无理由退货",
-      "priority" : "P2",
-      "relatedArticleId" : null
-    },
-    "recommendation" : {
-      "action" : "新增",
-      "detail" : "知识库缺少该场景的条目，建议新增 FAQ；若已有相近条目，也可直接在相近条目中补充该信息",
-      "suggestedAnswer" : "普通商品：7 天无理由退货"
-    }
-  }, {
-    "issue" : {
-      "articleId" : "NEW-02",
-      "question" : "质量问题是怎么规定的？",
-      "type" : "COVERAGE_GAP",
-      "description" : "【覆盖缺口】业务规则 \"质量问题：30 天内可退换\" 未被任何知识库条目覆盖",
-      "evidence" : "业务规则摘要：退货政策 - 质量问题：30 天内可退换",
-      "priority" : "P2",
-      "relatedArticleId" : null
-    },
-    "recommendation" : {
-      "action" : "新增",
-      "detail" : "知识库缺少该场景的条目，建议新增 FAQ；若已有相近条目，也可直接在相近条目中补充该信息",
-      "suggestedAnswer" : "质量问题：30 天内可退换"
-    }
-  }, {
-    "issue" : {
-      "articleId" : "NEW-03",
-      "question" : "非质量问题退货运费是怎么规定的？",
-      "type" : "COVERAGE_GAP",
-      "description" : "【覆盖缺口】业务规则 \"非质量问题退货运费：买家承担\" 未被任何知识库条目覆盖",
-      "evidence" : "业务规则摘要：退货政策 - 非质量问题退货运费：买家承担",
-      "priority" : "P2",
-      "relatedArticleId" : null
-    },
-    "recommendation" : {
-      "action" : "新增",
-      "detail" : "知识库缺少该场景的条目，建议新增 FAQ；若已有相近条目，也可直接在相近条目中补充该信息",
-      "suggestedAnswer" : "非质量问题退货运费：买家承担"
-    }
-  }, {
-    "issue" : {
-      "articleId" : "NEW-04",
-      "question" : "质量问题退货运费是怎么规定的？",
-      "type" : "COVERAGE_GAP",
-      "description" : "【覆盖缺口】业务规则 \"质量问题退货运费：商家承担\" 未被任何知识库条目覆盖",
-      "evidence" : "业务规则摘要：退货政策 - 质量问题退货运费：商家承担",
-      "priority" : "P2",
-      "relatedArticleId" : null
-    },
-    "recommendation" : {
-      "action" : "新增",
-      "detail" : "知识库缺少该场景的条目，建议新增 FAQ；若已有相近条目，也可直接在相近条目中补充该信息",
-      "suggestedAnswer" : "质量问题退货运费：商家承担"
-    }
-  }, {
-    "issue" : {
-      "articleId" : "NEW-05",
-      "question" : "合作快递是怎么规定的？",
-      "type" : "COVERAGE_GAP",
-      "description" : "【覆盖缺口】业务规则 \"合作快递：中通、韵达、圆通（系统自动分配）\" 未被任何知识库条目覆盖",
-      "evidence" : "业务规则摘要：发货与物流 - 合作快递：中通、韵达、圆通（系统自动分配）",
-      "priority" : "P2",
-      "relatedArticleId" : null
-    },
-    "recommendation" : {
-      "action" : "新增",
-      "detail" : "知识库缺少该场景的条目，建议新增 FAQ；若已有相近条目，也可直接在相近条目中补充该信息",
-      "suggestedAnswer" : "合作快递：中通、韵达、圆通（系统自动分配）"
-    }
-  }, {
-    "issue" : {
-      "articleId" : "NEW-06",
-      "question" : "到货时间是怎么规定的？",
-      "type" : "COVERAGE_GAP",
-      "description" : "【覆盖缺口】业务规则 \"到货时间：一般 3-5 天\" 未被任何知识库条目覆盖",
-      "evidence" : "业务规则摘要：发货与物流 - 到货时间：一般 3-5 天",
-      "priority" : "P2",
-      "relatedArticleId" : null
-    },
-    "recommendation" : {
-      "action" : "新增",
-      "detail" : "知识库缺少该场景的条目，建议新增 FAQ；若已有相近条目，也可直接在相近条目中补充该信息",
-      "suggestedAnswer" : "到货时间：一般 3-5 天"
-    }
-  }, {
-    "issue" : {
-      "articleId" : "NEW-07",
-      "question" : "支付是怎么规定的？",
-      "type" : "COVERAGE_GAP",
-      "description" : "【覆盖缺口】业务规则 \"支持：微信、支付宝、银行卡、花呗、信用卡\" 未被任何知识库条目覆盖",
-      "evidence" : "业务规则摘要：支付 - 支持：微信、支付宝、银行卡、花呗、信用卡",
-      "priority" : "P2",
-      "relatedArticleId" : null
-    },
-    "recommendation" : {
-      "action" : "新增",
-      "detail" : "知识库缺少该场景的条目，建议新增 FAQ；若已有相近条目，也可直接在相近条目中补充该信息",
-      "suggestedAnswer" : "支持：微信、支付宝、银行卡、花呗、信用卡"
-    }
-  }, {
-    "issue" : {
-      "articleId" : "NEW-08",
-      "question" : "支付是怎么规定的？",
-      "type" : "COVERAGE_GAP",
-      "description" : "【覆盖缺口】业务规则 \"不支持：货到付款\" 未被任何知识库条目覆盖",
-      "evidence" : "业务规则摘要：支付 - 不支持：货到付款",
-      "priority" : "P2",
-      "relatedArticleId" : null
-    },
-    "recommendation" : {
-      "action" : "新增",
-      "detail" : "知识库缺少该场景的条目，建议新增 FAQ；若已有相近条目，也可直接在相近条目中补充该信息",
-      "suggestedAnswer" : "不支持：货到付款"
-    }
-  }, {
-    "issue" : {
-      "articleId" : "NEW-09",
-      "question" : "发票是怎么规定的？",
-      "type" : "COVERAGE_GAP",
-      "description" : "【覆盖缺口】业务规则 \"支持电子发票（订单详情页申请）\" 未被任何知识库条目覆盖",
-      "evidence" : "业务规则摘要：发票 - 支持电子发票（订单详情页申请）",
-      "priority" : "P2",
-      "relatedArticleId" : null
-    },
-    "recommendation" : {
-      "action" : "新增",
-      "detail" : "知识库缺少该场景的条目，建议新增 FAQ；若已有相近条目，也可直接在相近条目中补充该信息",
-      "suggestedAnswer" : "支持电子发票（订单详情页申请）"
-    }
-  }, {
-    "issue" : {
-      "articleId" : "NEW-10",
-      "question" : "发票是怎么规定的？",
-      "type" : "COVERAGE_GAP",
-      "description" : "【覆盖缺口】业务规则 \"不支持纸质发票\" 未被任何知识库条目覆盖",
-      "evidence" : "业务规则摘要：发票 - 不支持纸质发票",
-      "priority" : "P2",
-      "relatedArticleId" : null
-    },
-    "recommendation" : {
-      "action" : "新增",
-      "detail" : "知识库缺少该场景的条目，建议新增 FAQ；若已有相近条目，也可直接在相近条目中补充该信息",
-      "suggestedAnswer" : "不支持纸质发票"
-    }
-  }, {
-    "issue" : {
-      "articleId" : "NEW-11",
-      "question" : "普通会员是怎么规定的？",
-      "type" : "COVERAGE_GAP",
-      "description" : "【覆盖缺口】业务规则 \"普通会员：注册即享\" 未被任何知识库条目覆盖",
-      "evidence" : "业务规则摘要：会员等级 - 普通会员：注册即享",
-      "priority" : "P2",
-      "relatedArticleId" : null
-    },
-    "recommendation" : {
-      "action" : "新增",
-      "detail" : "知识库缺少该场景的条目，建议新增 FAQ；若已有相近条目，也可直接在相近条目中补充该信息",
-      "suggestedAnswer" : "普通会员：注册即享"
-    }
-  }, {
-    "issue" : {
-      "articleId" : "NEW-12",
-      "question" : "银卡会员是怎么规定的？",
-      "type" : "COVERAGE_GAP",
-      "description" : "【覆盖缺口】业务规则 \"银卡会员：累计消费满 2000 元，享 95 折\" 未被任何知识库条目覆盖",
-      "evidence" : "业务规则摘要：会员等级 - 银卡会员：累计消费满 2000 元，享 95 折",
-      "priority" : "P2",
-      "relatedArticleId" : null
-    },
-    "recommendation" : {
-      "action" : "新增",
-      "detail" : "知识库缺少该场景的条目，建议新增 FAQ；若已有相近条目，也可直接在相近条目中补充该信息",
-      "suggestedAnswer" : "银卡会员：累计消费满 2000 元，享 95 折"
-    }
-  }, {
-    "issue" : {
-      "articleId" : "NEW-13",
-      "question" : "金卡会员是怎么规定的？",
-      "type" : "COVERAGE_GAP",
-      "description" : "【覆盖缺口】业务规则 \"金卡会员：累计消费满 8000 元，享 9 折 + 优先客服\" 未被任何知识库条目覆盖",
-      "evidence" : "业务规则摘要：会员等级 - 金卡会员：累计消费满 8000 元，享 9 折 + 优先客服",
-      "priority" : "P2",
-      "relatedArticleId" : null
-    },
-    "recommendation" : {
-      "action" : "新增",
-      "detail" : "知识库缺少该场景的条目，建议新增 FAQ；若已有相近条目，也可直接在相近条目中补充该信息",
-      "suggestedAnswer" : "金卡会员：累计消费满 8000 元，享 9 折 + 优先客服"
-    }
-  }, {
-    "issue" : {
-      "articleId" : "NEW-14",
       "question" : "当前活动是怎么规定的？",
       "type" : "COVERAGE_GAP",
       "description" : "【覆盖缺口】业务规则 \"当前活动：满 200 减 20、满 500 减 60\" 未被任何知识库条目覆盖",
@@ -559,52 +409,7 @@
     }
   }, {
     "issue" : {
-      "articleId" : "NEW-15",
-      "question" : "优惠券是怎么规定的？",
-      "type" : "COVERAGE_GAP",
-      "description" : "【覆盖缺口】业务规则 \"优惠券不叠加使用\" 未被任何知识库条目覆盖",
-      "evidence" : "业务规则摘要：优惠券 - 优惠券不叠加使用",
-      "priority" : "P2",
-      "relatedArticleId" : null
-    },
-    "recommendation" : {
-      "action" : "新增",
-      "detail" : "知识库缺少该场景的条目，建议新增 FAQ；若已有相近条目，也可直接在相近条目中补充该信息",
-      "suggestedAnswer" : "优惠券不叠加使用"
-    }
-  }, {
-    "issue" : {
-      "articleId" : "NEW-16",
-      "question" : "在线客服是怎么规定的？",
-      "type" : "COVERAGE_GAP",
-      "description" : "【覆盖缺口】业务规则 \"在线客服：9:00-22:00\" 未被任何知识库条目覆盖",
-      "evidence" : "业务规则摘要：客服渠道 - 在线客服：9:00-22:00",
-      "priority" : "P2",
-      "relatedArticleId" : null
-    },
-    "recommendation" : {
-      "action" : "新增",
-      "detail" : "知识库缺少该场景的条目，建议新增 FAQ；若已有相近条目，也可直接在相近条目中补充该信息",
-      "suggestedAnswer" : "在线客服：9:00-22:00"
-    }
-  }, {
-    "issue" : {
-      "articleId" : "NEW-17",
-      "question" : "电话客服是怎么规定的？",
-      "type" : "COVERAGE_GAP",
-      "description" : "【覆盖缺口】业务规则 \"电话客服：9:00-18:00\" 未被任何知识库条目覆盖",
-      "evidence" : "业务规则摘要：客服渠道 - 电话客服：9:00-18:00",
-      "priority" : "P2",
-      "relatedArticleId" : null
-    },
-    "recommendation" : {
-      "action" : "新增",
-      "detail" : "知识库缺少该场景的条目，建议新增 FAQ；若已有相近条目，也可直接在相近条目中补充该信息",
-      "suggestedAnswer" : "电话客服：9:00-18:00"
-    }
-  }, {
-    "issue" : {
-      "articleId" : "NEW-18",
+      "articleId" : "NEW-02",
       "question" : "邮件客服是怎么规定的？",
       "type" : "COVERAGE_GAP",
       "description" : "【覆盖缺口】业务规则 \"邮件客服：24 小时内回复\" 未被任何知识库条目覆盖",

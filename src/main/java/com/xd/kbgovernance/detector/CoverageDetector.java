@@ -9,6 +9,7 @@ import com.xd.kbgovernance.model.BusinessRule;
 import com.xd.kbgovernance.model.Issue;
 import com.xd.kbgovernance.model.IssueType;
 import com.xd.kbgovernance.model.KbArticle;
+import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
@@ -26,6 +27,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  * 准确性问题（覆盖但说法错误）由过时检测负责，不在此处判定。
  */
 @Component
+@RequiredArgsConstructor
 public class CoverageDetector implements IssueDetector {
 
     private static final Logger log = LoggerFactory.getLogger(CoverageDetector.class);
@@ -39,10 +41,6 @@ public class CoverageDetector implements IssueDetector {
 
     private final LlmClient llmClient;
     private final ObjectMapper objectMapper = new ObjectMapper();
-
-    public CoverageDetector(LlmClient llmClient) {
-        this.llmClient = llmClient;
-    }
 
     @Override
     public List<Issue> detect(List<KbArticle> articles, List<BusinessRule> rules) {

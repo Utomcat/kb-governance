@@ -2,12 +2,14 @@ package com.xd.kbgovernance.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import lombok.Builder;
 
 import java.time.LocalDate;
 
 /**
  * 知识库 FAQ条目。
  */
+@Builder
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record KbArticle(
         String id,

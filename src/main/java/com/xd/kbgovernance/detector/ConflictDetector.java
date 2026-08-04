@@ -9,6 +9,7 @@ import com.xd.kbgovernance.model.Issue;
 import com.xd.kbgovernance.model.IssueType;
 import com.xd.kbgovernance.model.KbArticle;
 import com.xd.kbgovernance.util.FactExtractor;
+import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
@@ -29,16 +30,13 @@ import java.util.Set;
  * </ol>
  */
 @Component
+@RequiredArgsConstructor
 public class ConflictDetector implements IssueDetector {
 
     private static final Logger log = LoggerFactory.getLogger(ConflictDetector.class);
 
     private final LlmClient llmClient;
     private final ObjectMapper objectMapper = new ObjectMapper();
-
-    public ConflictDetector(LlmClient llmClient) {
-        this.llmClient = llmClient;
-    }
 
     @Override
     public List<Issue> detect(List<KbArticle> articles, List<BusinessRule> rules) {

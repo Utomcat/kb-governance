@@ -14,6 +14,7 @@ import com.xd.kbgovernance.parser.KbArticleLoader;
 import com.xd.kbgovernance.persistence.ScanPersistenceService;
 import com.xd.kbgovernance.report.MarkdownReportGenerator;
 import com.xd.kbgovernance.report.ReportModel;
+import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
@@ -32,6 +33,7 @@ import java.util.Map;
  * 治理流程编排：加载数据 → 运行全部检测器 → 生成治理建议 → 输出报告。
  */
 @Component
+@RequiredArgsConstructor
 public class GovernanceRunner implements CommandLineRunner {
 
     private static final Logger log = LoggerFactory.getLogger(GovernanceRunner.class);
@@ -44,24 +46,6 @@ public class GovernanceRunner implements CommandLineRunner {
     private final MarkdownReportGenerator reportGenerator;
     private final LlmClient llmClient;
     private final ScanPersistenceService persistenceService;
-
-    public GovernanceRunner(KbProperties properties,
-                            KbArticleLoader articleLoader,
-                            BusinessContextParser contextParser,
-                            List<IssueDetector> detectors,
-                            RecommendationEngine recommendationEngine,
-                            MarkdownReportGenerator reportGenerator,
-                            LlmClient llmClient,
-                            ScanPersistenceService persistenceService) {
-        this.properties = properties;
-        this.articleLoader = articleLoader;
-        this.contextParser = contextParser;
-        this.detectors = detectors;
-        this.recommendationEngine = recommendationEngine;
-        this.reportGenerator = reportGenerator;
-        this.llmClient = llmClient;
-        this.persistenceService = persistenceService;
-    }
 
     @Override
     public void run(String @NonNull ... args) throws Exception {
@@ -92,10 +76,16 @@ public class GovernanceRunner implements CommandLineRunner {
 
         // 3. 生成治理建议
         List<ReportModel.Finding> findings = allIssues.stream()
-                .map(issue -> new ReportModel.Finding(issue,
-                        recommendationEngine.recommend(issue, articleMap, rules)))
+                .map(issue -> ReportModel.Finding.builder()
+                        .issue(issue)
+                        .recommendation(recommendationEngine.recommend(issue, articleMap, rules))
+                        .build())
                 .toList();
-        ReportModel model = new ReportModel(articles.size(), findings, llmClient.mode());
+        ReportModel model = ReportModel.builder()
+                .totalArticles(articles.size())
+                .findings(findings)
+                .llmMode(llmClient.mode())
+                .build();
 
         // 4. 输出结果
         Path outputDir = Path.of(properties.getOutputDir());

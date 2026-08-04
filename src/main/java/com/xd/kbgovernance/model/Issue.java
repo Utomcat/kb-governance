@@ -1,5 +1,7 @@
 package com.xd.kbgovernance.model;
 
+import lombok.Builder;
+
 /**
  * 检测出的单条问题。
  *
@@ -11,6 +13,7 @@ package com.xd.kbgovernance.model;
  * @param priority        优先级
  * @param relatedArticleId 关联条目ID（矛盾/重复场景下的另一条），可为 null
  */
+@Builder
 public record Issue(
         String articleId,
         String question,
