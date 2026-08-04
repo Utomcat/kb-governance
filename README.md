@@ -3,6 +3,8 @@
 基于 **Spring Boot 4.1.0 + JDK 21 + MySQL** 的知识库质量自动检测与治理建议工具（LLM 经 RestClient 直连 OpenAI 兼容接口，已做并行 + 批量 + 缓存性能优化，全量扫描约 30 秒）。
 输入 40 条 FAQ 知识库条目（`file/task6_kb_articles.json`）与业务规则摘要（`file/task6_business_context.md`），自动检出问题条目、给出治理建议，输出 Markdown 治理报告，并将扫描记录、统计信息、治理报告与问题清单持久化到 MySQL，提供 REST API 供查询与下载。
 
+**GitHub 仓库地址**：`git@github.com:Utomcat/kb-governance.git`（HTTPS：[https://github.com/Utomcat/kb-governance](https://github.com/Utomcat/kb-governance)）
+
 ## 一、问题分类体系
 
 经对 40 条 FAQ 与业务规则摘要的比对分析，定义 6 类问题（每条 FAQ 可同时命中多类）：
