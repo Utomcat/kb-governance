@@ -25,7 +25,7 @@ class CoverageDetectorTest {
         List<Issue> issues = detector.detect(List.of(
                 article("K01", "怎么开发票？", "在订单详情页可以申请开具电子发票。", "发票")), rules);
         assertThat(issues).hasSize(1);
-        Issue gap = issues.get(0);
+        Issue gap = issues.getFirst();
         assertThat(gap.type()).isEqualTo(IssueType.COVERAGE_GAP);
         assertThat(gap.articleId()).isEqualTo("NEW-01");
         assertThat(gap.question()).isEqualTo("邮件客服是怎么规定的？");

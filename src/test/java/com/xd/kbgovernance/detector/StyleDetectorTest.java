@@ -20,9 +20,9 @@ class StyleDetectorTest {
         List<Issue> issues = detector.detect(List.of(
                 article("KB031", "支付密码忘了怎么办？", "这个我们不管理哦，你自己找找看。", "支付")), standardRules());
         assertThat(issues).hasSize(1);
-        assertThat(issues.get(0).type()).isEqualTo(IssueType.STYLE);
-        assertThat(issues.get(0).description()).contains("表述问题");
-        assertThat(issues.get(0).evidence()).contains("这个我们不管理哦");
+        assertThat(issues.getFirst().type()).isEqualTo(IssueType.STYLE);
+        assertThat(issues.getFirst().description()).contains("表述问题");
+        assertThat(issues.getFirst().evidence()).contains("这个我们不管理哦");
     }
 
     @Test

@@ -22,7 +22,7 @@ class DuplicateDetectorTest {
                 article("KB001", "退货政策是什么？", "支持7天无理由退货，运费买家承担。", "退换货"),
                 article("KB039", "退货政策是什么？", "支持30天无理由退货，运费商家承担。", "退换货")), standardRules());
         assertThat(issues).hasSize(1);
-        Issue issue = issues.get(0);
+        Issue issue = issues.getFirst();
         assertThat(issue.type()).isEqualTo(IssueType.DUPLICATE);
         // 报告在 ID 较大的条目上，关联 ID 较小的条目
         assertThat(issue.articleId()).isEqualTo("KB039");

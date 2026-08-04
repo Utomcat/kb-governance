@@ -4,6 +4,7 @@ import com.xd.kbgovernance.llm.LlmClient;
 import com.xd.kbgovernance.llm.MockLlmClient;
 import com.xd.kbgovernance.llm.SpringAiLlmClient;
 import org.springframework.ai.chat.model.ChatModel;
+import org.springframework.ai.openai.OpenAiChatModel;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
@@ -32,7 +33,7 @@ public class LlmConfig {
 
     @Bean
     @ConditionalOnProperty(prefix = "kb.llm", name = "mode", havingValue = "openai")
-    public LlmClient springAiLlmClient(ChatModel chatModel) {
+    public LlmClient springAiLlmClient(OpenAiChatModel chatModel) {
         return new SpringAiLlmClient(chatModel);
     }
 }
